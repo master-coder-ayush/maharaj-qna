@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Chapter Extractor",
+  "version": "1.0",
+  "description": "Extracts YouTube video chapters and copies them to clipboard as JSON.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
