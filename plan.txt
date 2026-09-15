@@ -1,0 +1,81 @@
+PHASE 1 — Foundation
+────────────────────
+Next.js
+Neon
+PostgreSQL
+pgvector
+Basic schema
+
+
+PHASE 2 — Data
+────────────────────
+Collect Q&A
+Extract timestamps
+Clean transcripts
+Store Hindi source
+
+
+PHASE 3 — Retrieval experiment
+────────────────────
+50–100 Q&As
+↓
+Multiple embedding models
+↓
+Hindi queries
+Hinglish queries
+English queries
+↓
+Measure Top-1/3/5/10
+
+test_questions.json
+[
+  {
+    "query": "gussa kaise control kare",
+    "expected_question_id": 183
+  },
+  {
+    "query": "how can I control anger",
+    "expected_question_id": 183
+  }
+]
+
+Check relavance if the question appear in top 5 or not
+
+
+
+PHASE 4 — Production dataset
+────────────────────
+Choose model
+↓
+Generate embeddings locally (2 embeddings: question ,,,, question + answer)
+↓
+Upload vectors to Neon
+
+
+1. jinaai/jina-embeddings-v3
+2. BAAI/bge-m3
+3. intfloat/multilingual-e5-large
+multilingual-e5-base
+
+PHASE 5 — Search
+────────────────────
+User query
+↓
+Embedding
+↓
+pgvector
+↓
+Top results
+↓
+YouTube timestamp
+
+
+PHASE 6 — UI polish
+────────────────────
+Beautiful search
+Result cards
+Video player
+Related questions
+Categories
+
+
