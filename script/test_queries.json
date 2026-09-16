@@ -1,0 +1,902 @@
+[
+  {
+    "query": "दिमाग को शांत कैसे रखें और तनाव कैसे दूर करें?",
+    "expected_question_id": 1,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how can i keep my mind calm and peaceful",
+    "expected_question_id": 1,
+    "language_type": "english"
+  },
+  {
+    "query": "apne dimag ko shaant kaise kare overthinking band nahi ho rahi",
+    "expected_question_id": 1,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "नाम जप करते समय नींद बहुत आती है क्या करूँ?",
+    "expected_question_id": 2,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to avoid feeling sleepy while chanting mantras",
+    "expected_question_id": 2,
+    "language_type": "english"
+  },
+  {
+    "query": "naam jap karte time neend aati hai aalas kaise door kare",
+    "expected_question_id": 2,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "शरीर के प्रति आसक्ति और मोह कैसे कम होगा?",
+    "expected_question_id": 3,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to overcome body attachment and physical desires",
+    "expected_question_id": 3,
+    "language_type": "english"
+  },
+  {
+    "query": "shareer ka moh aur aakarshan kaise kam kare",
+    "expected_question_id": 3,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "स्कूल के विद्यार्थियों को भक्ति और अच्छे संस्कारों की प्रेरणा कैसे दें?",
+    "expected_question_id": 4,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to inspire school students toward spirituality and devotion",
+    "expected_question_id": 4,
+    "language_type": "english"
+  },
+  {
+    "query": "school ke bacho ko sanskar aur bhakti kaise sikhaye",
+    "expected_question_id": 4,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "ज्ञान यज्ञ क्या होता है और इसका वास्तविक अर्थ क्या है?",
+    "expected_question_id": 5,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what is gyan yajna and its spiritual significance",
+    "expected_question_id": 5,
+    "language_type": "english"
+  },
+  {
+    "query": "gyan yagya kise kehte hain iska kya matlab hota hai",
+    "expected_question_id": 5,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "सच्चे प्रेम का वास्तविक स्वरूप क्या होता है?",
+    "expected_question_id": 6,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what is true love and its real spiritual nature",
+    "expected_question_id": 6,
+    "language_type": "english"
+  },
+  {
+    "query": "prem ka vastavik swaroop kya hai sachha prem kise kehte hain",
+    "expected_question_id": 6,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "दैनिक कार्य करते हुए भी भाव समाधि में कैसे रहें?",
+    "expected_question_id": 7,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to stay absorbed in divine ecstasy while performing daily work",
+    "expected_question_id": 7,
+    "language_type": "english"
+  },
+  {
+    "query": "kam karte hue bhi bhagwan ke bhav me kaise rahe",
+    "expected_question_id": 7,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "मन कर्म और वचन से श्री हरिवंश को अपना सर्वस्व कैसे बनाएं?",
+    "expected_question_id": 8,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to surrender body mind and speech completely to sri harivansh",
+    "expected_question_id": 8,
+    "language_type": "english"
+  },
+  {
+    "query": "man karam vachan se shri harivansh ko apna pran kaise banaye",
+    "expected_question_id": 8,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "अपनी खुद की प्रशंसा और आत्म-प्रचार से कैसे बचें?",
+    "expected_question_id": 9,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to avoid seeking self praise and boasting about myself",
+    "expected_question_id": 9,
+    "language_type": "english"
+  },
+  {
+    "query": "khud ki taarif karne aur sunne ki aadat se kaise bache",
+    "expected_question_id": 9,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "क्या शौचालय में गीता के श्लोक या मंत्र का चिंतन करना गलत है?",
+    "expected_question_id": 10,
+    "language_type": "hindi"
+  },
+  {
+    "query": "is it okay if geeta shlokas run in mind while in the washroom",
+    "expected_question_id": 10,
+    "language_type": "english"
+  },
+  {
+    "query": "toilet me bhagwan ka naam ya geeta shloka yaad aana paap hai kya",
+    "expected_question_id": 10,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "स्कूल में शरारती और उद्दंड बच्चों पर सख्ती करना क्या उचित है?",
+    "expected_question_id": 11,
+    "language_type": "hindi"
+  },
+  {
+    "query": "should teachers be strict with indisciplined students in school",
+    "expected_question_id": 11,
+    "language_type": "english"
+  },
+  {
+    "query": "school ke uddand bacho par sakhti karna sahi hai ya galat",
+    "expected_question_id": 11,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "करियर और भविष्य की चिंता के कारण डिप्रेशन और अकेलापन महसूस होता है।",
+    "expected_question_id": 12,
+    "language_type": "hindi"
+  },
+  {
+    "query": "feeling anxious lonely and depressed about my future and career",
+    "expected_question_id": 12,
+    "language_type": "english"
+  },
+  {
+    "query": "career aur future ki tension se bohot depression aur loneliness lagti hai",
+    "expected_question_id": 12,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "एक मन भजन में लगता है और दूसरा मन भोगों की ओर भागता है, क्या करूँ?",
+    "expected_question_id": 13,
+    "language_type": "hindi"
+  },
+  {
+    "query": "my mind is torn between chanting prayers and worldly temptations",
+    "expected_question_id": 13,
+    "language_type": "english"
+  },
+  {
+    "query": "ek man bhajan karna chahta hai dusra vishay bhog me fasna chahta hai",
+    "expected_question_id": 13,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "क्या लोगों का आपके सत्संग से सुधरना आपके भाग्य में पहले से लिखा था?",
+    "expected_question_id": 14,
+    "language_type": "hindi"
+  },
+  {
+    "query": "was it predestined that people would transform through your teachings",
+    "expected_question_id": 14,
+    "language_type": "english"
+  },
+  {
+    "query": "kya aapki vajah se logo ka sudharna unke aur aapke bhagya me tha",
+    "expected_question_id": 14,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "यह कैसे समझें कि भगवान हमसे प्रसन्न और संतुष्ट हैं?",
+    "expected_question_id": 15,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how do we know if god is truly happy and pleased with us",
+    "expected_question_id": 15,
+    "language_type": "english"
+  },
+  {
+    "query": "kaise pata chale ki bhagwan humse khush hain ya naraz",
+    "expected_question_id": 15,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "संतों और सच्चे भक्तों की निष्काम सेवा किस प्रकार करनी चाहिए?",
+    "expected_question_id": 16,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what is the ideal way to serve saints and holy people",
+    "expected_question_id": 16,
+    "language_type": "english"
+  },
+  {
+    "query": "bhakt aur santo ki seva kaise kare sahi vidhi kya hai",
+    "expected_question_id": 16,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "यदि अध्यापकों को स्वयं अध्यात्म का ज्ञान न हो तो क्या वे बच्चों को धर्म सिखा सकते हैं?",
+    "expected_question_id": 17,
+    "language_type": "hindi"
+  },
+  {
+    "query": "can teachers without spiritual knowledge teach holy scriptures to students",
+    "expected_question_id": 17,
+    "language_type": "english"
+  },
+  {
+    "query": "agar teachers ko khud adhyatmik gyan nahi hai to kya wo bhagwan ki katha padhaye",
+    "expected_question_id": 17,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "बार-बार असफल होने पर इंसान का हौसला और विश्वास क्यों टूट जाता है?",
+    "expected_question_id": 18,
+    "language_type": "hindi"
+  },
+  {
+    "query": "why do we lose hope and courage after facing repeated failures",
+    "expected_question_id": 18,
+    "language_type": "english"
+  },
+  {
+    "query": "fail hone par himmat toot jati hai dubara uthne ka man nahi karta",
+    "expected_question_id": 18,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "नौकरी और बच्चों की ज़िम्मेदारियों के चलते पूजा-पाठ के लिए समय नहीं मिलता।",
+    "expected_question_id": 19,
+    "language_type": "hindi"
+  },
+  {
+    "query": "unable to find enough time for spiritual practice due to job and family responsibilities",
+    "expected_question_id": 19,
+    "language_type": "english"
+  },
+  {
+    "query": "office aur bacho ki dekhbhal me time nikal jata hai sadhna kaise kare",
+    "expected_question_id": 19,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "परिवार और गृहस्थ आश्रम में रहते हुए अनासक्त और निर्मोह कैसे बनें?",
+    "expected_question_id": 20,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to develop detachment from family while living as a householder",
+    "expected_question_id": 20,
+    "language_type": "english"
+  },
+  {
+    "query": "grihasth me rehte hue bina moh aur attachment ke kaise jiye",
+    "expected_question_id": 20,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "यह भय सताता है कि कहीं माया का प्रभाव मेरी भक्ति को नष्ट न कर दे।",
+    "expected_question_id": 21,
+    "language_type": "hindi"
+  },
+  {
+    "query": "fear that worldly illusions and maya might destroy my devotion",
+    "expected_question_id": 21,
+    "language_type": "english"
+  },
+  {
+    "query": "darr lagta hai ki maya ki vajah se meri bhakti na chhin jaye",
+    "expected_question_id": 21,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "एक स्त्री का पहला कर्तव्य अपने पति के प्रति है या अपनी संतानों के प्रति?",
+    "expected_question_id": 22,
+    "language_type": "hindi"
+  },
+  {
+    "query": "should a woman prioritize duty towards her husband or her children",
+    "expected_question_id": 22,
+    "language_type": "english"
+  },
+  {
+    "query": "pati aur bacho me se pehle kiske prati duty karni chahiye",
+    "expected_question_id": 22,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "घर में लड्डू गोपाल या विग्रह की सेवा करते हुए अपराध होने का डर रहता है।",
+    "expected_question_id": 23,
+    "language_type": "hindi"
+  },
+  {
+    "query": "fear of making mistakes or committing offenses in deity worship at home",
+    "expected_question_id": 23,
+    "language_type": "english"
+  },
+  {
+    "query": "shri vigrah seva me koi apradh na ho jaye is darr ko kaise nikale",
+    "expected_question_id": 23,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "पति को भक्ति और नाम जप के लिए कहना क्या अनुचित है जब वे गुस्सा करते हैं?",
+    "expected_question_id": 24,
+    "language_type": "hindi"
+  },
+  {
+    "query": "husband gets angry when asked to chant god's name should i continue",
+    "expected_question_id": 24,
+    "language_type": "english"
+  },
+  {
+    "query": "pati ko naam jap ke liye force karna chahiye ya nahi jab wo gussa ho",
+    "expected_question_id": 24,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "साधारण गृहस्थ को भगवान कैसे मिल सकते हैं जब संतों को वर्षों लग जाते हैं?",
+    "expected_question_id": 25,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how can an ordinary person attain god when saints dedicate entire lives",
+    "expected_question_id": 25,
+    "language_type": "english"
+  },
+  {
+    "query": "aam insaan ko bhagwan kaise milenge jab santo ko itni tapasya karni padti hai",
+    "expected_question_id": 25,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "मीराबाई जैसा अनन्य प्रेम और विरह भाव भगवान के प्रति कैसे जागेगा?",
+    "expected_question_id": 26,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to develop divine love and longing like meera bai",
+    "expected_question_id": 26,
+    "language_type": "english"
+  },
+  {
+    "query": "meera ji jaisa prem aur anurag krishan ji ke liye kaise milega",
+    "expected_question_id": 26,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "क्या आपके जीवन में कोई ऐसा प्रसंग है जब भगवान ने पलक झपकते प्रार्थना सुनी हो?",
+    "expected_question_id": 27,
+    "language_type": "hindi"
+  },
+  {
+    "query": "share an instance where god answered your prayers within seconds",
+    "expected_question_id": 27,
+    "language_type": "english"
+  },
+  {
+    "query": "maharaj ji bhagwan ne seconds me aapki prathna kab suni koi udaharan",
+    "expected_question_id": 27,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "हमारे पिछले जन्मों के पाप और पुण्य कट रहे हैं, इसका क्या प्रमाण है?",
+    "expected_question_id": 28,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to realize if our past sins and karmas are being cleared",
+    "expected_question_id": 28,
+    "language_type": "english"
+  },
+  {
+    "query": "sanchit paap aur punya nasht ho rahe hain kaise pata chalta hai",
+    "expected_question_id": 28,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "जीवन के कठिन समय में सही और धर्मसंगत निर्णय कैसे लें?",
+    "expected_question_id": 29,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to make the right decisions during confused moments in life",
+    "expected_question_id": 29,
+    "language_type": "english"
+  },
+  {
+    "query": "dharam aur confusion ke time sahi faisla kaise le",
+    "expected_question_id": 29,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "गुरु दीक्षा लेने के बाद भी अगर व्यक्ति पाप या गलत आचरण करे तो क्या होगा?",
+    "expected_question_id": 30,
+    "language_type": "hindi"
+  },
+  {
+    "query": "consequences of committing sins and bad actions even after taking initiation",
+    "expected_question_id": 30,
+    "language_type": "english"
+  },
+  {
+    "query": "diksha lene ke baad bhi galat kaam karte rahe to kya parinam hoga",
+    "expected_question_id": 30,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "सालों से केवल गलत और पापी जीवन जिया है, क्या अब भगवान मुझे अपनाएंगे?",
+    "expected_question_id": 31,
+    "language_type": "hindi"
+  },
+  {
+    "query": "having committed sins for past 24 years can god still accept and save me",
+    "expected_question_id": 31,
+    "language_type": "english"
+  },
+  {
+    "query": "pichle 24 saal me bohot paap kiye hain kya bhagwan ab bhi milenge",
+    "expected_question_id": 31,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "जीव, आत्मा और परमात्मा में क्या तात्विक भेद और संबंध है?",
+    "expected_question_id": 32,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what is the spiritual relationship between soul jiva and the supreme lord",
+    "expected_question_id": 32,
+    "language_type": "english"
+  },
+  {
+    "query": "atma parmatma aur jeev ke beech me kya antar aur rishta hai",
+    "expected_question_id": 32,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "मुझे भगवान की शरण में जाना नहीं आता, शरणागति का सही नियम क्या है?",
+    "expected_question_id": 33,
+    "language_type": "hindi"
+  },
+  {
+    "query": "i don't even know how to surrender to god what should i do",
+    "expected_question_id": 33,
+    "language_type": "english"
+  },
+  {
+    "query": "sharnagat kaise hote hain mujhe to sharan me aana bhi nahi aata",
+    "expected_question_id": 33,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "शराब और गलत आदतों से दूर रहने पर दोस्त मेरा मज़ाक उड़ाते हैं।",
+    "expected_question_id": 34,
+    "language_type": "hindi"
+  },
+  {
+    "query": "friends mock and call me backward because i refuse to drink alcohol",
+    "expected_question_id": 34,
+    "language_type": "english"
+  },
+  {
+    "query": "alcohol nahi peeta to dost outdated aur jadbuddhi bolte hain kya karu",
+    "expected_question_id": 34,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "सालों से नाम जप और साधना कर रहा हूँ पर चित्त में स्थिरता नहीं आ रही।",
+    "expected_question_id": 35,
+    "language_type": "hindi"
+  },
+  {
+    "query": "practicing meditation for years but still mind lacks stability and peace",
+    "expected_question_id": 35,
+    "language_type": "english"
+  },
+  {
+    "query": "saalo se sadhna kar raha hu par man me shanti aur sthirta nahi aa rahi",
+    "expected_question_id": 35,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "जो लोग एक तरफ माला जपते हैं और दूसरी तरफ सांसारिक भोग भोगते हैं, उनका क्या होगा?",
+    "expected_question_id": 36,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what will happen to those who chant beads but also indulge in worldly pleasures",
+    "expected_question_id": 36,
+    "language_type": "english"
+  },
+  {
+    "query": "mala bhi karte hain aur vishay bhog bhi unki kya gati hoti hai",
+    "expected_question_id": 36,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "प्रयास करने के बाद भी जीवन में बार-बार नाकामी मिलने का क्या संकेत है?",
+    "expected_question_id": 37,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what does it mean if one faces constant failure despite sincere efforts",
+    "expected_question_id": 37,
+    "language_type": "english"
+  },
+  {
+    "query": "life me bar bar failure milne ka kya matlab samjhe kismat ya koshish",
+    "expected_question_id": 37,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "क्या भक्ति और नाम जप करने वालों को भी अपने प्रारब्ध के कष्ट भोगने पड़ते हैं?",
+    "expected_question_id": 38,
+    "language_type": "hindi"
+  },
+  {
+    "query": "do we still have to suffer our past prarabdha karma despite chanting",
+    "expected_question_id": 38,
+    "language_type": "english"
+  },
+  {
+    "query": "kya naamjap aur achhe aacharan ke baad bhi prarabdh ka dukh bhogna padta hai",
+    "expected_question_id": 38,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "संसार में कर्म करते हुए कर्मफल और बंधन से कैसे मुक्त रहा जाए?",
+    "expected_question_id": 39,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to act in this world without creating the bondages of karma",
+    "expected_question_id": 39,
+    "language_type": "english"
+  },
+  {
+    "query": "karm bandhan se mukt hokar nishkam karm kaise kare",
+    "expected_question_id": 39,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "नाम जप के दौरान मन में व्यर्थ विचारों की रील चलती है, क्या उद्धार होगा?",
+    "expected_question_id": 40,
+    "language_type": "hindi"
+  },
+  {
+    "query": "continuous random thoughts flow during chanting can i still attain god",
+    "expected_question_id": 40,
+    "language_type": "english"
+  },
+  {
+    "query": "naam jap karte waqt dimag me faltu thoughts chalte hain kya kripa hogi",
+    "expected_question_id": 40,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "सत्य का आभास और वास्तविक सत्य में क्या अंतर होता है?",
+    "expected_question_id": 41,
+    "language_type": "hindi"
+  },
+  {
+    "query": "is eternal truth perceived as an illusion or felt directly",
+    "expected_question_id": 41,
+    "language_type": "english"
+  },
+  {
+    "query": "kya satya bhi bhashit hota hai ya pratyaksh anubhav hota hai",
+    "expected_question_id": 41,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "गंभीर रोगों से ग्रसित हूँ, मृत्यु और सब कुछ छूट जाने का भय बना रहता है।",
+    "expected_question_id": 42,
+    "language_type": "hindi"
+  },
+  {
+    "query": "suffering from illness and terrified of death and losing everything",
+    "expected_question_id": 42,
+    "language_type": "english"
+  },
+  {
+    "query": "bimari se pareshan hu maut ka bohot darr lagta hai ki sab chhut jayega",
+    "expected_question_id": 42,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "परिवार में रहते हुए भी मन में उदासीनता और विरक्ति क्यों छाई रहती है?",
+    "expected_question_id": 43,
+    "language_type": "hindi"
+  },
+  {
+    "query": "why do i feel complete disinterest and detachment despite being in family life",
+    "expected_question_id": 43,
+    "language_type": "english"
+  },
+  {
+    "query": "grihasth me rehte hue bhi man me udasi aur vairagya kyu rehta hai",
+    "expected_question_id": 43,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "वृंदावन से दूर रहकर भी गुरु और संतों की कृपा कैसे प्राप्त करें?",
+    "expected_question_id": 44,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to receive your divine grace while living far away from vrindavan",
+    "expected_question_id": 44,
+    "language_type": "english"
+  },
+  {
+    "query": "dur rehkar bhi guru kripa aur maharaj ji ka aashirwad kaise paye",
+    "expected_question_id": 44,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "ईश्वर और गुरु की कृपा को संभाल कर उसका पात्र कैसे बना जाए?",
+    "expected_question_id": 45,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to respect divine grace and make ourselves worthy of receiving it",
+    "expected_question_id": 45,
+    "language_type": "english"
+  },
+  {
+    "query": "kripa ka aadar kaise kare aur bhagwan ki kripa ke yogya kaise bane",
+    "expected_question_id": 45,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "जब मनोकामना पूरी नहीं होती तो भगवान पर से विश्वास क्यों उठ जाता है?",
+    "expected_question_id": 46,
+    "language_type": "hindi"
+  },
+  {
+    "query": "why does faith in god break when our wishes and desires are not fulfilled",
+    "expected_question_id": 46,
+    "language_type": "english"
+  },
+  {
+    "query": "mannat puri na hone par bhagwan se vishwas kyu tootne lagta hai",
+    "expected_question_id": 46,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "आज्ञाकारी, संस्कारी और धर्मनिष्ठ संतान पाने के लिए क्या नियम हैं?",
+    "expected_question_id": 47,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what spiritual rules should parents follow to raise virtuous children",
+    "expected_question_id": 47,
+    "language_type": "english"
+  },
+  {
+    "query": "sanskaari aur gunwaan santan ke liye kon se niyam follow kare",
+    "expected_question_id": 47,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "सांसारिक सुख और संपत्ति देख ली, अब प्रभु के अनन्य प्रेम की प्राप्ति कैसे हो?",
+    "expected_question_id": 48,
+    "language_type": "hindi"
+  },
+  {
+    "query": "tired of worldly wealth and fame how to find true divine love",
+    "expected_question_id": 48,
+    "language_type": "english"
+  },
+  {
+    "query": "dhan daulat sab dekh liya ab bhagwan ka shuddh prem kaise milega",
+    "expected_question_id": 48,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "चौबीस साल के पाप कर्मों के बाद भी क्या प्रभु का सान्निध्य मिल सकता है?",
+    "expected_question_id": 49,
+    "language_type": "hindi"
+  },
+  {
+    "query": "is spiritual liberation possible after spending 24 years in sinful habits",
+    "expected_question_id": 49,
+    "language_type": "english"
+  },
+  {
+    "query": "24 saal tak galat kaam kiye ab bhagwan ki prapti kaise sambhav hai",
+    "expected_question_id": 49,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "क्या केवल एक साधना जैसे नामजप या ध्यान से इंद्रियों को जीता जा सकता है?",
+    "expected_question_id": 50,
+    "language_type": "hindi"
+  },
+  {
+    "query": "can senses be conquered using just one discipline like chanting or meditation",
+    "expected_question_id": 50,
+    "language_type": "english"
+  },
+  {
+    "query": "kya sirf naam jap ya dhyan se indriyo ko vash me kiya ja sakta hai",
+    "expected_question_id": 50,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "नाम जपने वाले साधक पर सांसारिक लोगों के स्पर्श और संग का असर क्यों पड़ता है?",
+    "expected_question_id": 51,
+    "language_type": "hindi"
+  },
+  {
+    "query": "why do worldly people and negative vibrations affect a spiritual practitioner",
+    "expected_question_id": 51,
+    "language_type": "english"
+  },
+  {
+    "query": "naam japne walo ko worldly logo ke touch aur aura ka asar kyu hota hai",
+    "expected_question_id": 51,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "लोग कहते हैं ऐसा अशुभ मत बोलो, क्या केवल बोलने से अनिष्ट हो जाता है?",
+    "expected_question_id": 52,
+    "language_type": "hindi"
+  },
+  {
+    "query": "people say speaking negative words brings bad luck is that true",
+    "expected_question_id": 52,
+    "language_type": "english"
+  },
+  {
+    "query": "kya ashubh bolne se sach me bura ho jata hai log mana kyu karte hain",
+    "expected_question_id": 52,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "पत्नी के निधन के बाद नशा करने लगा था, इस व्यसन से कैसे मुक्ति मिली?",
+    "expected_question_id": 53,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to quit alcoholism and severe addiction started after wife's demise",
+    "expected_question_id": 53,
+    "language_type": "english"
+  },
+  {
+    "query": "wife ki death ke baad nasha karne laga tha aisi aadat kaise chhuti",
+    "expected_question_id": 53,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "जीवन भर बहुत पाप किए हैं, अब उनका सच्चा प्रायश्चित कैसे करें?",
+    "expected_question_id": 54,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to atone and repent for numerous sins committed throughout my life",
+    "expected_question_id": 54,
+    "language_type": "english"
+  },
+  {
+    "query": "zindagi bhar bohot paap kiye hain unka prayashchit kaise kare",
+    "expected_question_id": 54,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "ईश्वर को पाने के लिए हृदय में तड़प और व्याकुलता कैसे पैदा की जाए?",
+    "expected_question_id": 55,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to cultivate deep longing and intense yearning for god in heart",
+    "expected_question_id": 55,
+    "language_type": "english"
+  },
+  {
+    "query": "bhagwan ko pane ki tadap aur vyakulta man me kaise jagaye",
+    "expected_question_id": 55,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "क्या साधक को श्रीजी के साक्षात दर्शन या आत्मसाक्षात्कार की चाह रखनी चाहिए?",
+    "expected_question_id": 56,
+    "language_type": "hindi"
+  },
+  {
+    "query": "should a devotee desire self realization or personal vision of srijii",
+    "expected_question_id": 56,
+    "language_type": "english"
+  },
+  {
+    "query": "kya hume shriji ke darshan ya aatmsakshatkar ki iccha karni chahiye",
+    "expected_question_id": 56,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "बीस साल ध्यान करने पर भी अपनी आध्यात्मिक प्रगति को लेकर संशय क्यों है?",
+    "expected_question_id": 57,
+    "language_type": "hindi"
+  },
+  {
+    "query": "meditating for 20 years yet still doubtful about my spiritual advancement",
+    "expected_question_id": 57,
+    "language_type": "english"
+  },
+  {
+    "query": "20 saal se meditation kar raha hu fir bhi spiritual progress pe doubt rehta hai",
+    "expected_question_id": 57,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "नरसी मेहता जी को बावन बार भगवान का साक्षात्कार होने का क्या रहस्य है?",
+    "expected_question_id": 58,
+    "language_type": "hindi"
+  },
+  {
+    "query": "what is the real meaning behind narsi mehta having divine vision 52 times",
+    "expected_question_id": 58,
+    "language_type": "english"
+  },
+  {
+    "query": "narsi mehta ji ko 52 bar bhagwat sakshatkar hua iska kya arth hai",
+    "expected_question_id": 58,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "दूसरों की तरक्की और सफलता देखकर मन में जलन और ईर्ष्या होती है, क्या करूँ?",
+    "expected_question_id": 59,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how to eliminate jealousy and envy when seeing others succeed in competition",
+    "expected_question_id": 59,
+    "language_type": "english"
+  },
+  {
+    "query": "dusro ko aage badhta dekh jalan hoti hai competition me jalan kaise roke",
+    "expected_question_id": 59,
+    "language_type": "hinglish"
+  },
+  {
+    "query": "भगवान का अलौकिक और निस्वार्थ प्रेम कैसे प्राप्त हो सकता है?",
+    "expected_question_id": 60,
+    "language_type": "hindi"
+  },
+  {
+    "query": "how can one attain selfless and unconditioned divine love",
+    "expected_question_id": 60,
+    "language_type": "english"
+  },
+  {
+    "query": "bhagwan ka shuddh aur niswarth prem kaise prapt ho sakta hai",
+    "expected_question_id": 60,
+    "language_type": "hinglish"
+  }
+]
