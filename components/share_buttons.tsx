@@ -5,9 +5,12 @@ import { useState } from "react";
 export default function ShareButtons() {
   const [copied, setCopied] = useState(false);
 
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || (typeof window !== "undefined" ? window.location.origin : "");
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (typeof window !== "undefined" ? window.location.origin : "");
   const shareUrl = `${baseUrl}/`;
-  const shareText = "Check out this amazing content!";
+  const shareText =
+    "राधे राधे 🙏 महाराज जी के एकांतिक वार्तालाप में इस विषय पर एक सुंदर उत्तर मिला है। एक बार खोलकर ज़रूर देखिए ❤️";
 
   const handleCopyLink = async () => {
     try {

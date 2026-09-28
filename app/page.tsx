@@ -21,11 +21,11 @@ type QueueResponse = {
 const POLL_INTERVAL = 1000;
 
 const QUICK_TOPICS = [
-  "काम, क्रोध और वासना",
-  "नाम जप की महिमा",
-  "गृहस्थ में भक्ति",
-  "अवसाद और मानसिक शांति",
-  "गुरु कृपा",
+  "bhagwan ko pane ki tadap aur vyakulta man me kaise jagaye",
+  "zindagi bhar bohot paap kiye hain unka prayashchit kaise kare",
+  "वृंदावन से दूर रहकर भी गुरु और संतों की कृपा कैसे प्राप्त करें?",
+  "naam jap karte waqt dimag me faltu thoughts chalte hain kya kripa hogi",
+  "संसार में कर्म करते हुए कर्मफल और बंधन से कैसे मुक्त रहा जाए?",
 ];
 
 function sleep(ms: number) {
@@ -171,7 +171,7 @@ export default function Home() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="उदा. मन एकाग्र कैसे करें? / How to overcome anger? / नाम जप में मन..."
+                  placeholder="उदा. मन एकाग्र कैसे करें? / How to overcome anger? / nam jap mein man nahi lagta"
                   disabled={loading}
                   className="w-full bg-transparent px-4 py-3 text-gray-900 placeholder:text-gray-400 text-sm focus:outline-none disabled:bg-gray-50"
                 />
@@ -340,8 +340,7 @@ export default function Home() {
               About Ekantik Vartalap Search
             </h2>
             <p className="text-sm text-gray-600 mt-1">
-              A non-commercial devotee seva leveraging computational
-              intelligence to bring holy discourse into practical daily life.
+              A volunteer service using technology to bring spiritual teachings into everyday life.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -353,12 +352,7 @@ export default function Home() {
                 Who It Is For (यह किसके लिए है?)
               </h3>
               <p className="text-sm text-gray-600">
-                Devotees, college students, householders, and spiritual seekers
-                grappling with real-world problems like anxiety, marriage
-                friction, career dilemmas, and attachment. Instead of scrubbing
-                blindly through 1,000+ hours of video footage, seekers receive
-                instant access to direct satsang guidance tailored directly to
-                their current mental state.
+                This is for devotees, students, families, and anyone looking for guidance on life's questions - whether it is about relationships, anger, attachment, career, or spiritual practice. Instead of searching through hundreds of hours of videos, you can simply ask your question and find relevant moments from Maharaj Ji's Ekantik Vartalap.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -369,11 +363,7 @@ export default function Home() {
                 How It Will Help You (यह आपकी कैसे मदद करता है?)
               </h3>
               <p className="text-sm text-gray-600">
-                Powered by state-of-the-art multilingual semantic vector
-                embeddings. When you enter a phrase in conversational Hindi,
-                English, or Hinglish, the neural search engine maps the
-                conceptual meaning and pinpoints the precise minute and second
-                Maharaj Ji solved that exact doubt in Vrindavan Dham.
+                You can ask your question in Hindi, English, or Hinglish. Our AI-powered search understands the meaning of your question and finds the most relevant moments from Maharaj Ji's original videos. You get the video along with the exact timestamp where Maharaj Ji talks about your question.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -384,12 +374,7 @@ export default function Home() {
                 Why To Use (इसका उपयोग क्यों करें?)
               </h3>
               <p className="text-sm text-gray-600">
-                Zero algorithmic distraction, zero ads, zero clickbait
-                sensationalism. Pure, authentic, unedited divine discourses
-                organized with academic rigor and devotional purity. Save
-                bookmarks, share timestamped clips directly with family members
-                who need peace, and deepen your daily spiritual sadhana
-                effortlessly.
+                We do not generate AI answers. We help you find Maharaj Ji's original words from his Ekantik Vartalap. There are no ads or distracting content. You can find relevant teachings, open the exact moment in the video, and share it with someone who may find it helpful.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -400,11 +385,7 @@ export default function Home() {
                 How To Use (उपयोग करने की विधि)
               </h3>
               <p className="text-sm text-gray-600">
-                Simply type your dilemma in natural sentences (e.g., “How to
-                deal with family anger?” or “नाम जप में मन नहीं लगता”). The top
-                5 indexed episodes appear instantly below with relevance scores
-                and key quotes. Click “Watch from [timestamp]” to open the exact
-                second Maharaj Ji begins addressing your query.
+                Simply type your question in Hindi, English, or Hinglish. For example: "How to deal with anger in the family?", "नाम जप में मन नहीं लगता". The most relevant video moments will appear below. Click "Watch from [timestamp]" to open the video from the exact moment Maharaj Ji starts addressing the topic.
               </p>
             </div>
           </div>
