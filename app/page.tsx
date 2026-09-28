@@ -134,7 +134,7 @@ export default function Home() {
       <div className="mx-auto max-w-4xl space-y-10">
         
         {/* Header & Hero Search Section */}
-        <div className="relative overflow-hidden rounded-xl bg-gradient-to-b from-orange-50/50 via-stone-50 to-white p-8 shadow-md border border-orange-100">
+        <div className="relative overflow-hidden rounded-xl bg-linear-to-b from-orange-50/50 via-stone-50 to-white p-8 shadow-md border border-orange-100">
           <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-orange-100 blur-3xl pointer-events-none"></div>
           <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-amber-100 blur-2xl pointer-events-none"></div>
 
