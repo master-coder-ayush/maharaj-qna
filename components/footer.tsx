@@ -1,11 +1,20 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function Footer() {
+  const [totalVisitors, setTotalVisitors] = useState(0);
+  useEffect(() => {
+    fetch("/api/analytics/total")
+      .then((res) => res.json())
+      .then((data) => {
+        setTotalVisitors(data.total);
+      })
+      .catch(() => {});
+  }, []);
   return (
     <footer className="w-full bg-orange-50/50 border-t border-orange-100 mt-12">
       <div className="max-w-7xl mx-auto px-4 py-12 flex flex-col gap-6">
-        
         {/* Top Section: Logo & Visitor Counter */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-orange-200/60">
           <div className="flex flex-col gap-1.5">
@@ -20,7 +29,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-gray-600 max-w-xl">
-              AI-powered semantic search, timestamped audio-visual indices, and thematic study companions for authentic Rasik discourse.
+              AI-powered semantic search, timestamped audio-visual indices, and
+              thematic study companions for authentic Rasik discourse.
             </p>
           </div>
 
@@ -33,7 +43,9 @@ export default function Footer() {
                 Total Seekers & Visitors
               </span>
               <span className="text-sm font-bold text-gray-900">
-                148,290
+                {totalVisitors !== null
+                  ? totalVisitors.toLocaleString("en-IN")
+                  : "—"}
               </span>
             </div>
             <span className="w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse ml-1"></span>
@@ -79,7 +91,12 @@ export default function Footer() {
             <span>Devotional Non-Commercial Disclaimer</span>
           </p>
           <p className="leading-relaxed">
-            Note: This is an independent devotee initiative and not the official website of Shri Hit Premanand Govind Sharan Ji Maharaj. All discourses, audio transcripts, and spiritual teachings belong solely to the revered Rasik Sant and Shri Hit Radha Keli Kunj, Vrindavan Dham. Created solely for selfless contemplation, research, and non-commercial divine seva.
+            Note: This is an independent devotee initiative and not the official
+            website of Shri Hit Premanand Govind Sharan Ji Maharaj. All
+            discourses, audio transcripts, and spiritual teachings belong solely
+            to the revered Rasik Sant and Shri Hit Radha Keli Kunj, Vrindavan
+            Dham. Created solely for selfless contemplation, research, and
+            non-commercial divine seva.
           </p>
         </div>
 
@@ -90,7 +107,6 @@ export default function Footer() {
             श्री राधा गोविंद कृपा हि केवलम् • Radhe Radhe
           </p>
         </div>
-
       </div>
     </footer>
   );

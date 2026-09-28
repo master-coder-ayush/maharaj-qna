@@ -5,6 +5,8 @@ import RadheScroll from "@/components/radhe_scroll";
 import RightAsidebar from "@/components/right_asidebar";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import AnalyticsTracker from "@/components/analytics_tracker";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
 
         <Footer />
+        <AnalyticsTracker />
       </body>
     </html>
   );
