@@ -55,12 +55,8 @@ export default function Navbar() {
         {/* Right: Actions */}
         <div className="flex items-center justify-end gap-3">
           <Link
-            href="/report-issues"
-            className={`px-4 py-2 rounded-full border transition-colors ${
-              pathname === "/report-issues"
-                ? "border-orange-600 bg-orange-600 text-white"
-                : "border-orange-300 text-orange-700 hover:bg-orange-50"
-            }`}
+            href="/contact"
+            className={`px-4 py-2 rounded-full border transition-colors border-orange-300 text-orange-700 hover:bg-orange-50`}
           >
             Report Issues
           </Link>
