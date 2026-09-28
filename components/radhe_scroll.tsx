@@ -1,7 +1,7 @@
 "use client";
 
 export default function RadheScroll() {
-    const marqueeItems = Array.from({ length: 20 }, () => "राधे");
+    const marqueeItems = Array.from({ length: 20 }, () => "राधा");
   return (
     <section 
       className="relative p-1 overflow-hidden bg-orange-500 text-white flex items-center select-none"

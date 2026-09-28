@@ -3,8 +3,8 @@
 const RadhaNaamJapVideo = () => {
   return (
     <div className="text-center font-sans p-4 rounded-xl bg-orange-50 border border-orange-200 shadow-sm">
-      <h2 className="text-lg font-bold text-orange-800 mb-3 tracking-wide">
-        RADHA NAAM JAP KIRTAN
+      <h2 className="text-sm font-bold text-orange-900 mb-3 tracking-wide uppercase">
+        Radha Naam Jap Kirtan
       </h2>
       
       {/* Responsive wrapper prevents video overflow */}
