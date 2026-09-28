@@ -19,18 +19,15 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-orange-200/60">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">
-              {/* <img
-                alt="Ekantik Vartalap Sacred Emblem Logo"
-                className="h-7 w-auto object-contain"
-                src="https://lh3.googleusercontent.com/aida/AEtjO1WHr_eVI8HRfD_tyXqkfHUAQFLq1Eei9VazTdirhwi3FLtBzPqRe_C2dE_w2vWS7cqRCTCzkia7vxO-HExiSNwn26y4Z5PJZd1xI-RpP2xM7SWB8Z5EPMWVV2zMAa95buhrsgoJYRYpnlyfksiMkUMMc4XhSPcDUiwLjM9SRccoopDTAMt6wzk3x2x2J0LF-b4Z_Dnchrug0IBb_n31oezkb4sdzpCzwUyxudFOkXTz-25utXzbfUicqVY"
-              /> */}
               <span className="text-lg font-bold text-orange-900">
-                Ekantik Vartalap Archive
+                एकांतिक वार्तालाप खोज
               </span>
             </div>
+
             <p className="text-xs text-gray-600 max-w-xl">
-              AI-powered semantic search, timestamped audio-visual indices, and
-              thematic study companions for authentic Rasik discourse.
+              Ask your spiritual or life questions in Hindi, English, or
+              Hinglish. AI helps find relevant moments from Pujya Maharaj Ji's
+              original Ekantik Vartalap videos & we do not generate AI answers.
             </p>
           </div>
 
