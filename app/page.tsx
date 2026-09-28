@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useRef } from "react";
 
 type SearchResult = {
   chapterId: number;
@@ -39,6 +39,8 @@ export default function Home() {
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [copiedId, setCopiedId] = useState<number | null>(null);
+
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   async function executeSearch(searchQuery: string) {
     const cleanQuery = searchQuery.trim();
@@ -92,8 +94,19 @@ export default function Home() {
         }
 
         if (resultData.status === "completed") {
-          setResults(resultData.results || []);
+          const searchResults = resultData.results || [];
+
+          setResults(searchResults);
           setStatus("");
+
+          if (searchResults.length > 0) {
+            setTimeout(() => {
+              resultsRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }, 200);
+          }
           break;
         }
 
@@ -159,7 +172,8 @@ export default function Home() {
             <p className="text-gray-700 text-xs sm:text-sm max-w-2xl mb-8 font-medium">
               We do not generate AI answers. AI is only used to find the
               relevant words of Maharaj Ji from the original videos, with the
-              exact video moment and timestamp. (क्योंकि महाराज जी के शब्दों जैसा उत्तर कोई AI कभी नहीं दे सकता।)
+              exact video moment and timestamp. (क्योंकि महाराज जी के शब्दों
+              जैसा उत्तर कोई AI कभी नहीं दे सकता।)
             </p>
 
             <form
@@ -223,7 +237,7 @@ export default function Home() {
 
         {/* Results Section */}
         {results.length > 0 && (
-          <div className="space-y-6">
+          <div className="space-y-6" ref={resultsRef}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-4">
               <div>
                 <h2 className="text-xl font-bold text-gray-900">
@@ -340,7 +354,8 @@ export default function Home() {
               About Ekantik Vartalap Search
             </h2>
             <p className="text-sm text-gray-600 mt-1">
-              A volunteer service using technology to bring spiritual teachings into everyday life.
+              A volunteer service using technology to bring spiritual teachings
+              into everyday life.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -352,7 +367,12 @@ export default function Home() {
                 Who It Is For (यह किसके लिए है?)
               </h3>
               <p className="text-sm text-gray-600">
-                This is for devotees, students, families, and anyone looking for guidance on life's questions - whether it is about relationships, anger, attachment, career, or spiritual practice. Instead of searching through hundreds of hours of videos, you can simply ask your question and find relevant moments from Maharaj Ji's Ekantik Vartalap.
+                This is for devotees, students, families, and anyone looking for
+                guidance on life's questions - whether it is about
+                relationships, anger, attachment, career, or spiritual practice.
+                Instead of searching through hundreds of hours of videos, you
+                can simply ask your question and find relevant moments from
+                Maharaj Ji's Ekantik Vartalap.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -363,7 +383,11 @@ export default function Home() {
                 How It Will Help You (यह आपकी कैसे मदद करता है?)
               </h3>
               <p className="text-sm text-gray-600">
-                You can ask your question in Hindi, English, or Hinglish. Our AI-powered search understands the meaning of your question and finds the most relevant moments from Maharaj Ji's original videos. You get the video along with the exact timestamp where Maharaj Ji talks about your question.
+                You can ask your question in Hindi, English, or Hinglish. Our
+                AI-powered search understands the meaning of your question and
+                finds the most relevant moments from Maharaj Ji's original
+                videos. You get the video along with the exact timestamp where
+                Maharaj Ji talks about your question.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -374,7 +398,11 @@ export default function Home() {
                 Why To Use (इसका उपयोग क्यों करें?)
               </h3>
               <p className="text-sm text-gray-600">
-                We do not generate AI answers. We help you find Maharaj Ji's original words from his Ekantik Vartalap. There are no ads or distracting content. You can find relevant teachings, open the exact moment in the video, and share it with someone who may find it helpful.
+                We do not generate AI answers. We help you find Maharaj Ji's
+                original words from his Ekantik Vartalap. There are no ads or
+                distracting content. You can find relevant teachings, open the
+                exact moment in the video, and share it with someone who may
+                find it helpful.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -385,7 +413,11 @@ export default function Home() {
                 How To Use (उपयोग करने की विधि)
               </h3>
               <p className="text-sm text-gray-600">
-                Simply type your question in Hindi, English, or Hinglish. For example: "How to deal with anger in the family?", "नाम जप में मन नहीं लगता". The most relevant video moments will appear below. Click "Watch from [timestamp]" to open the video from the exact moment Maharaj Ji starts addressing the topic.
+                Simply type your question in Hindi, English, or Hinglish. For
+                example: "How to deal with anger in the family?", "नाम जप में मन
+                नहीं लगता". The most relevant video moments will appear below.
+                Click "Watch from [timestamp]" to open the video from the exact
+                moment Maharaj Ji starts addressing the topic.
               </p>
             </div>
           </div>
