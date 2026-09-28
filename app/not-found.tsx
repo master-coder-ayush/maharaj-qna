@@ -14,7 +14,7 @@ export default function NotFound() {
 
         <div className="mt-5 w-full max-w-xl rounded-xl bg-white p-4 text-gray-900 shadow-lg sm:p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-orange-600">
-            AI-Powered
+            AI-Powered Semantic Search
           </p>
 
           <h2 className="mt-2 text-xl font-bold sm:text-2xl">

@@ -104,9 +104,7 @@ export default function Home() {
         throw new Error("Unknown queue status");
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Something went wrong"
-      );
+      setError(err instanceof Error ? err.message : "Something went wrong");
       setStatus("");
     } finally {
       setLoading(false);
@@ -122,7 +120,11 @@ export default function Home() {
     executeSearch(topic);
   }
 
-  function handleCopyLink(youtubeId: string, startTime: number, chapterId: number) {
+  function handleCopyLink(
+    youtubeId: string,
+    startTime: number,
+    chapterId: number,
+  ) {
     const url = `https://youtu.be/${youtubeId}?t=${startTime}`;
     navigator.clipboard.writeText(url);
     setCopiedId(chapterId);
@@ -132,7 +134,6 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white px-4 py-4">
       <div className="mx-auto max-w-4xl space-y-10">
-        
         {/* Header & Hero Search Section */}
         <div className="relative overflow-hidden rounded-xl bg-linear-to-b from-orange-50/50 via-stone-50 to-white p-8 shadow-md border border-orange-100">
           <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-orange-100 blur-3xl pointer-events-none"></div>
@@ -140,15 +141,25 @@ export default function Home() {
 
           <div className="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-900 font-medium text-xs shadow-sm mb-4">
-              <span>AI-Powered</span>
+              <span>AI-Powered Semantic Search</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
-              <span className="text-orange-600">राधे राधे</span> | एकांतिक वार्तालाप खोज
+              <span className="text-orange-600">राधे राधे</span> | एकांतिक
+              वार्तालाप खोज
             </h1>
 
-            <p className="text-gray-600 text-sm sm:text-base max-w-2xl mb-8">
-              Ask your spiritual or life questions in Hindi or English or Hinglish. Powered by AI semantic vector embeddings to bring you exact video moments and timestamps where Pujya Maharaj Ji answered them.
+            <p className="text-gray-600 text-sm sm:text-base max-w-2xl mb-3">
+              Ask your spiritual or life questions in Hindi, English, or
+              Hinglish. We search through Ekantik Vartalap to find the relevant
+              moments where Pujya Maharaj Ji answered questions related to
+              yours.
+            </p>
+
+            <p className="text-gray-700 text-xs sm:text-sm max-w-2xl mb-8 font-medium">
+              We do not generate AI answers. AI is only used to find the
+              relevant words of Maharaj Ji from the original videos, with the
+              exact video moment and timestamp. (क्योंकि महाराज जी के शब्दों जैसा उत्तर कोई AI कभी नहीं दे सकता।)
             </p>
 
             <form
@@ -180,6 +191,7 @@ export default function Home() {
               <span className="text-xs text-gray-500 font-medium flex items-center gap-1">
                 <span>त्वरित विषय (Instant Topics):</span>
               </span>
+
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {QUICK_TOPICS.map((topic) => (
                   <button
@@ -218,7 +230,8 @@ export default function Home() {
                   शीर्ष संदर्भित वार्तालाप (Top Relevant Moments)
                 </h2>
                 <p className="text-xs text-gray-500">
-                  Semantic AI embeddings ranked by closest doctrinal match to your query
+                  Semantic AI embeddings ranked by closest doctrinal match to
+                  your query
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 bg-orange-50 px-3 py-1.5 rounded-lg text-orange-800 text-xs border border-orange-200 self-start font-medium">
@@ -242,7 +255,9 @@ export default function Home() {
                       </span>
                     </div>
                     <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
-                      <span>Match: {(result.similarity * 100).toFixed(1)}% relevance</span>
+                      <span>
+                        Match: {(result.similarity * 100).toFixed(1)}% relevance
+                      </span>
                     </div>
                   </div>
 
@@ -280,10 +295,20 @@ export default function Home() {
 
                         <button
                           type="button"
-                          onClick={() => handleCopyLink(result.youtubeId, result.startTime, result.chapterId)}
+                          onClick={() =>
+                            handleCopyLink(
+                              result.youtubeId,
+                              result.startTime,
+                              result.chapterId,
+                            )
+                          }
                           className="px-3.5 py-2 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-900 text-xs font-medium flex items-center gap-1.5 transition-colors border border-orange-200"
                         >
-                          <span>{copiedId === result.chapterId ? "Copied!" : "Copy Link"}</span>
+                          <span>
+                            {copiedId === result.chapterId
+                              ? "Copied!"
+                              : "Copy Link"}
+                          </span>
                         </button>
                       </div>
                     </div>
@@ -295,11 +320,15 @@ export default function Home() {
         )}
 
         {/* Empty state */}
-        {!loading && !error && status === "" && query && results.length === 0 && (
-          <p className="text-center text-gray-500 text-sm">
-            No results found for your query.
-          </p>
-        )}
+        {!loading &&
+          !error &&
+          status === "" &&
+          query &&
+          results.length === 0 && (
+            <p className="text-center text-gray-500 text-sm">
+              No results found for your query.
+            </p>
+          )}
 
         {/* About Section */}
         <div className="flex flex-col gap-6 mt-12">
@@ -312,8 +341,7 @@ export default function Home() {
             </h2>
             <p className="text-sm text-gray-600 mt-1">
               A non-commercial devotee seva leveraging computational
-              intelligence to bring holy discourse into practical daily
-              life.
+              intelligence to bring holy discourse into practical daily life.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -325,12 +353,12 @@ export default function Home() {
                 Who It Is For (यह किसके लिए है?)
               </h3>
               <p className="text-sm text-gray-600">
-                Devotees, college students, householders, and spiritual
-                seekers grappling with real-world problems like anxiety,
-                marriage friction, career dilemmas, and attachment.
-                Instead of scrubbing blindly through 1,000+ hours of video
-                footage, seekers receive instant access to direct satsang
-                guidance tailored directly to their current mental state.
+                Devotees, college students, householders, and spiritual seekers
+                grappling with real-world problems like anxiety, marriage
+                friction, career dilemmas, and attachment. Instead of scrubbing
+                blindly through 1,000+ hours of video footage, seekers receive
+                instant access to direct satsang guidance tailored directly to
+                their current mental state.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -342,11 +370,10 @@ export default function Home() {
               </h3>
               <p className="text-sm text-gray-600">
                 Powered by state-of-the-art multilingual semantic vector
-                embeddings. When you enter a phrase in conversational
-                Hindi, English, or Hinglish, the neural search engine maps
-                the conceptual meaning and pinpoints the precise minute
-                and second Maharaj Ji solved that exact doubt in Vrindavan
-                Dham.
+                embeddings. When you enter a phrase in conversational Hindi,
+                English, or Hinglish, the neural search engine maps the
+                conceptual meaning and pinpoints the precise minute and second
+                Maharaj Ji solved that exact doubt in Vrindavan Dham.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -358,11 +385,11 @@ export default function Home() {
               </h3>
               <p className="text-sm text-gray-600">
                 Zero algorithmic distraction, zero ads, zero clickbait
-                sensationalism. Pure, authentic, unedited divine
-                discourses organized with academic rigor and devotional
-                purity. Save bookmarks, share timestamped clips directly
-                with family members who need peace, and deepen your daily
-                spiritual sadhana effortlessly.
+                sensationalism. Pure, authentic, unedited divine discourses
+                organized with academic rigor and devotional purity. Save
+                bookmarks, share timestamped clips directly with family members
+                who need peace, and deepen your daily spiritual sadhana
+                effortlessly.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
@@ -373,17 +400,15 @@ export default function Home() {
                 How To Use (उपयोग करने की विधि)
               </h3>
               <p className="text-sm text-gray-600">
-                Simply type your dilemma in natural sentences (e.g., “How
-                to deal with family anger?” or “नाम जप में मन नहीं लगता”).
-                The top 5 indexed episodes appear instantly below with
-                relevance scores and key quotes. Click “Watch from
-                [timestamp]” to open the exact second Maharaj Ji begins
-                addressing your query.
+                Simply type your dilemma in natural sentences (e.g., “How to
+                deal with family anger?” or “नाम जप में मन नहीं लगता”). The top
+                5 indexed episodes appear instantly below with relevance scores
+                and key quotes. Click “Watch from [timestamp]” to open the exact
+                second Maharaj Ji begins addressing your query.
               </p>
             </div>
           </div>
         </div>
-
       </div>
     </main>
   );
