@@ -140,7 +140,7 @@ export default function Home() {
 
           <div className="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-900 font-medium text-xs shadow-sm mb-4">
-              <span>AI-Powered Semantic Vector Retrieval</span>
+              <span>AI-Powered</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
