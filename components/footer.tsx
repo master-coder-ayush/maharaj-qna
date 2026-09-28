@@ -60,8 +60,8 @@ export default function Footer() {
           </Link>
           <Link
             className="hover:text-orange-600 transition-colors"
-            data-path="report-issues"
-            href="/report-issues"
+            data-path="contact"
+            href="/contact"
           >
             Report Issues
           </Link>
