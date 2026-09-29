@@ -45,7 +45,66 @@ export default function Home() {
   const resultsRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
 
-  async function executeSearch(searchQuery: string) {
+  function showResults(searchResults: SearchResult[]) {
+    setResults(searchResults);
+    setStatus("");
+
+    if (searchResults.length > 0) {
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 200);
+    }
+  }
+
+  async function executeInstantSearch(searchQuery: string) {
+    const cleanQuery = searchQuery.trim();
+
+    if (!cleanQuery || loading) return;
+
+    setQuery(cleanQuery);
+    setLoading(true);
+    setError("");
+    setResults([]);
+    setStatus("Loading instant answer...");
+
+    try {
+      const response = await fetch("/api/search/instant-search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          query: cleanQuery,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to load instant answer");
+      }
+
+      showResults(data.results || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong");
+
+      setTimeout(() => {
+        errorRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 300);
+
+      setStatus("");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function executeNormalSearch(searchQuery: string) {
     const cleanQuery = searchQuery.trim();
 
     if (!cleanQuery || loading) return;
@@ -111,20 +170,7 @@ export default function Home() {
         }
 
         if (resultData.status === "completed") {
-          const searchResults = resultData.results || [];
-
-          setResults(searchResults);
-          setStatus("");
-
-          if (searchResults.length > 0) {
-            setTimeout(() => {
-              resultsRef.current?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
-            }, 200);
-          }
-
+          showResults(resultData.results || []);
           break;
         }
 
@@ -152,11 +198,11 @@ export default function Home() {
 
   async function handleSearch(e: FormEvent) {
     e.preventDefault();
-    await executeSearch(query);
+    await executeNormalSearch(query);
   }
 
-  function handleTopicClick(topic: string) {
-    executeSearch(topic);
+  async function handleTopicClick(topic: string) {
+    await executeInstantSearch(topic);
   }
 
   function handleCopyLink(
