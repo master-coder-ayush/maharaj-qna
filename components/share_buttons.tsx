@@ -5,14 +5,10 @@ import { useState } from "react";
 export default function ShareButtons() {
   const [copied, setCopied] = useState(false);
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_APP_URL ||
-    (typeof window !== "undefined" ? window.location.origin : "");
-
-  const shareUrl = `${baseUrl}/`;
+  const shareUrl = "https://ekantikvartalap.in/";
 
   const shareText =
-    "राधे राधे 🙏 महाराज जी के एकांतिक वार्तालाप में इस विषय पर एक सुंदर उत्तर मिला है। एक बार खोलकर ज़रूर देखिए ❤️";
+    "राधे राधे 🙏 महाराज जी के एकांतिक वार्तालाप से अपने सवालों से जुड़े उत्तर और शिक्षाएँ खोजें। शायद आपके मन के किसी सवाल का जवाब भी मिल जाए ❤️";
 
   const handleCopyLink = async () => {
     try {
@@ -35,7 +31,7 @@ export default function ShareButtons() {
 
   return (
     <div className="w-full p-3 sm:p-4 rounded-xl bg-orange-50 border border-orange-200 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+      <div className="flex flex-col  sm:items-center gap-2.5">
         <span className="text-xs font-semibold text-orange-900 uppercase tracking-wider shrink-0">
           Share:
         </span>
