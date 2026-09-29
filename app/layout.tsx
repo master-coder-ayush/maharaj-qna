@@ -124,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
 
           {/* Right Sidebar */}
-          <aside className="w-full md:w-80 shrink-0 p-2 md:p-3 border-t md:border-t-0 md:border-l border-border">
+          <aside className="w-full md:w-80 shrink-0 p-2 md:p-3 border-t md:border-t-0 md:border-l border-border border-orange-500">
             <RightAsidebar />
           </aside>
           
