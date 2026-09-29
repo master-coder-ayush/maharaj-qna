@@ -90,6 +90,12 @@ export async function POST(request: NextRequest) {
       sessionId,
       visitorId,
 
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
+
       language,
       languages,
       platform,
@@ -118,6 +124,12 @@ export async function POST(request: NextRequest) {
       INSERT INTO visitor_analytics (
         page_path,
         referrer,
+
+        utm_source,
+        utm_medium,
+        utm_campaign,
+        utm_term,
+        utm_content,
 
         ip,
         ip_type,
@@ -168,21 +180,38 @@ export async function POST(request: NextRequest) {
       )
       VALUES (
         $1, $2,
-        $3, $4,
-        $5, $6, $7, $8, $9, $10, $11, $12, $13, $14,
-        $15, $16, $17, $18, $19,
-        $20, $21, $22, $23,
-        $24, $25, $26, $27,
-        $28, $29, $30, $31, $32,
+
+        $3, $4, $5, $6, $7,
+
+        $8, $9,
+
+        $10, $11, $12, $13, $14, $15, $16, $17, $18, $19,
+
+        $20, $21, $22, $23, $24,
+
+        $25, $26, $27, $28,
+
+        $29, $30, $31, $32,
+
         $33, $34, $35, $36, $37,
-        $38, $39,
-        $40
+
+        $38, $39, $40, $41, $42,
+
+        $43, $44,
+
+        $45
       )
       RETURNING id, visited_at
       `,
       [
         pagePath || null,
         referrer || null,
+
+        utmSource || null,
+        utmMedium || null,
+        utmCampaign || null,
+        utmTerm || null,
+        utmContent || null,
 
         ipapi?.ip || null,
         ipapi?.type || null,

@@ -10,7 +10,6 @@ export async function recordVisit() {
       }
     } catch (error) {
       console.error("IPAPI failed:", error);
-      // Continue without IPAPI data
     }
 
     let visitorId = localStorage.getItem("visitor_id");
@@ -27,11 +26,27 @@ export async function recordVisit() {
       sessionStorage.setItem("session_id", sessionId);
     }
 
+    // Read UTM parameters from the current page URL
+    const params = new URLSearchParams(window.location.search);
+
+    const utmSource = params.get("utm_source");
+    const utmMedium = params.get("utm_medium");
+    const utmCampaign = params.get("utm_campaign");
+    const utmTerm = params.get("utm_term");
+    const utmContent = params.get("utm_content");
+
     const payload = {
       ipapi,
 
       pagePath: window.location.pathname,
       referrer: document.referrer || null,
+
+      // UTM tracking
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
 
       visitorId,
       sessionId,
