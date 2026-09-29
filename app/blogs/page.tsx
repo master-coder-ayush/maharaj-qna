@@ -23,9 +23,63 @@ function getAllBlogs(): Blog[] {
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 export const metadata: Metadata = {
-  title: "Blogs | Ekantik Vartalap Archive",
+  title: "Spiritual Blogs & Articles",
+
   description:
-    "Explore articles about Ekantik Vartalap, Premanand Maharaj Ji, bhakti, naam jap, spiritual questions and related topics.",
+    "Explore articles about Ekantik Vartalap, Premanand Maharaj Ji's teachings, bhakti, naam jap, spirituality, and questions about everyday life.",
+
+  keywords: [
+    "Ekantik Vartalap blogs",
+    "Premanand Maharaj Ji",
+    "Premanand Maharaj teachings",
+    "Ekantik Vartalap",
+    "spiritual blogs",
+    "spiritual articles",
+    "bhakti",
+    "naam jap",
+    "Radha naam jap",
+    "spiritual questions",
+    "Premanand Maharaj questions",
+    "प्रेमानंद महाराज",
+    "एकांतिक वार्तालाप",
+    "भक्ति",
+    "नाम जाप",
+  ],
+
+  alternates: {
+    canonical: "/blogs",
+  },
+
+  openGraph: {
+    type: "website",
+    title: "Spiritual Blogs & Articles | Ekantik Vartalap",
+    description:
+      "Explore articles about Ekantik Vartalap, Premanand Maharaj Ji's teachings, bhakti, naam jap, spirituality, and everyday spiritual questions.",
+    url: "/blogs",
+    siteName: "Ekantik Vartalap",
+    locale: "hi_IN",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Ekantik Vartalap Spiritual Blogs",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Spiritual Blogs & Articles | Ekantik Vartalap",
+    description:
+      "Explore spiritual articles about Ekantik Vartalap, Premanand Maharaj Ji, bhakti and naam jap.",
+    images: ["/og-image.png"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 export default function BlogsPage() {
   const blogs = getAllBlogs();

@@ -11,7 +11,7 @@ export default function AboutTheProject() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900">
-            How This Project Works
+            How Ekantik Vartalap Archive Works
           </h1>
 
           <p className="text-sm sm:text-base text-orange-700 font-medium mt-2">
@@ -19,14 +19,11 @@ export default function AboutTheProject() {
           </p>
 
           <p className="text-sm sm:text-base text-gray-600 mt-4 leading-relaxed max-w-2xl mx-auto">
-            This website helps you find relevant moments from Maharaj Ji&apos;s
-            original videos based on the question you ask.
+            Learn how this project uses semantic search to help you find relevant questions and moments from Maharaj Ji&apos;s original videos.
           </p>
 
           <p className="text-sm text-gray-600 mt-2 leading-relaxed max-w-2xl mx-auto">
-            Instead of generating an answer using an AI chatbot, the system
-            searches through existing questions and their corresponding video
-            timestamps to find relevant content.
+            It does not generate spiritual answers using an AI chatbot. Instead, it searches existing questions and connects them with the corresponding YouTube videos and timestamps.
           </p>
         </section>
 

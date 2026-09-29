@@ -132,6 +132,41 @@ export default function ContactPage() {
                 guptaayush212004@gmail.com
               </a>
             </div>
+            {/* Social Links */}
+            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100">
+              <h3 className="text-lg font-bold text-gray-900">
+                Connect With Us
+              </h3>
+              <p className="text-xs text-orange-700 font-medium mt-1">
+                सोशल मीडिया
+              </p>
+              <div className="mt-4 space-y-3">
+                {/* LinkedIn */}
+                <a
+                  href="https://www.linkedin.com/in/ayush-gupta-0a7126211/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm text-gray-700 hover:text-orange-600 transition-colors"
+                >
+                  <span className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-700 font-bold">
+                    in
+                  </span>
+                  <span>LinkedIn</span>
+                </a>
+                {/* Reddit */}
+                <a
+                  href="https://www.reddit.com/user/One_Bumblebee_3189/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm text-gray-700 hover:text-orange-600 transition-colors"
+                >
+                  <span className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-700 font-bold">
+                    r/
+                  </span>
+                  <span>Reddit</span>
+                </a>
+              </div>
+            </div>
             {/* Purpose */}
             <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100">
               <h3 className="text-lg font-bold text-gray-900">
@@ -149,48 +184,48 @@ export default function ContactPage() {
                 निःसंकोच हमें लिखें।
               </p>
             </div>
-            {/* Free Service & Support */}{" "}
+            {/* Free Service & Support */}
             {/* <div className="p-6 rounded-xl bg-orange-50 border border-orange-100">
-              {" "}
+              
               <div className="w-11 h-11 rounded-xl bg-orange-100 flex items-center justify-center text-orange-700 mb-4">
-                {" "}
-                🙏{" "}
-              </div>{" "}
+                
+                🙏
+              </div>
               <h3 className="text-lg font-bold text-gray-900">
-                {" "}
-                A Free Service{" "}
-              </h3>{" "}
+                
+                A Free Service
+              </h3>
               <p className="text-xs text-orange-700 font-medium mt-1">
-                {" "}
-                यह सेवा निःशुल्क है{" "}
-              </p>{" "}
+                
+                यह सेवा निःशुल्क है
+              </p>
               <p className="text-sm text-gray-600 mt-3 leading-relaxed">
-                {" "}
+                
                 This website is created and maintained as a free service to help
                 people easily find relevant spiritual teachings from Maharaj
-                Ji's original videos.{" "}
-              </p>{" "}
+                Ji's original videos.
+              </p>
               <p className="text-sm text-gray-600 mt-3 leading-relaxed">
-                {" "}
+                
                 यह वेबसाइट लोगों को महाराज जी के मूल वीडियो में प्रासंगिक
                 आध्यात्मिक शिक्षाएँ आसानी से खोजने में सहायता करने के लिए
-                निःशुल्क सेवा के रूप में बनाई और संचालित की गई है।{" "}
-              </p>{" "}
+                निःशुल्क सेवा के रूप में बनाई और संचालित की गई है।
+              </p>
               <div className="mt-4 pt-4 border-t border-orange-200">
-                {" "}
+                
                 <p className="text-sm text-gray-700 leading-relaxed">
-                  {" "}
+                  
                   If you would like to support this service through a donation
                   or contribute in any way, please contact us using the
-                  form.{" "}
-                </p>{" "}
+                  form.
+                </p>
                 <p className="text-sm text-gray-700 mt-2 leading-relaxed">
-                  {" "}
+                  
                   यदि आप इस सेवा के लिए किसी प्रकार का सहयोग या दान देना चाहते
                   हैं, तो कृपया नीचे दिए गए फॉर्म के माध्यम से हमसे संपर्क
-                  करें।{" "}
-                </p>{" "}
-              </div>{" "}
+                  करें।
+                </p>
+              </div>
             </div> */}
           </div>
 
@@ -242,7 +277,6 @@ export default function ContactPage() {
                   >
                     Phone Number
                     <span className="text-gray-500 font-normal">
-                      {" "}
                       (फोन नंबर)
                     </span>
                   </label>
@@ -267,7 +301,6 @@ export default function ContactPage() {
                   >
                     Your Query
                     <span className="text-gray-500 font-normal">
-                      {" "}
                       (आपका प्रश्न)
                     </span>
                   </label>
@@ -309,6 +342,10 @@ export default function ContactPage() {
                   {loading ? "Sending..." : "Send Message"}
                 </button>
               </form>
+              <p className="text-xs text-gray-500 mt-4 text-center leading-relaxed">
+                Your contact details are used only to respond to your message and are not
+                published on this website.
+              </p>
             </div>
           </div>
         </section>

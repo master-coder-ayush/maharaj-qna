@@ -20,6 +20,7 @@ interface Blog {
   slug: string;
   title: string;
   description: string;
+  keywords?: string[];
   jsonld?: Record<string, any>;
   tableOfContents: { id: string; title: string }[];
   content: BlogContent[];
@@ -52,18 +53,59 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const blog = getBlog(slug);
+
   if (!blog) {
     return {};
   }
+
+  const canonicalUrl = `/blogs/${blog.slug}`;
+
   return {
     title: blog.title,
+
     description: blog.description,
-    alternates: { canonical: `/blogs/${blog.slug}` },
+
+    keywords: blog.keywords,
+
+    alternates: {
+      canonical: canonicalUrl,
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+
     openGraph: {
+      type: "article",
       title: blog.title,
       description: blog.description,
-      type: "article",
-      url: `/blogs/${blog.slug}`,
+      url: canonicalUrl,
+      siteName: "Ekantik Vartalap",
+      locale: "hi_IN",
+
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: blog.title,
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description: blog.description,
+      images: ["/og-image.png"],
     },
   };
 }
