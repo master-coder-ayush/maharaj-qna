@@ -119,12 +119,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="flex-1 flex flex-col md:flex-row max-w-7xl mx-auto w-full">
           
           {/* Main Content Area (Left/Center) */}
-          <main className="flex-1 min-w-0 p-4 md:p-6">
+          <main className="flex-1 min-w-0">
             {children}
           </main>
 
           {/* Right Sidebar */}
-          <aside className="w-full md:w-80 shrink-0 p-4 md:p-6 border-t md:border-t-0 md:border-l border-border">
+          <aside className="w-full md:w-80 shrink-0 p-2 md:p-3 border-t md:border-t-0 md:border-l border-border">
             <RightAsidebar />
           </aside>
           

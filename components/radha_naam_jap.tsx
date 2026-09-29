@@ -2,7 +2,7 @@
 
 const RadhaNaamJapVideo = () => {
   return (
-    <div className="text-center font-sans p-4 rounded-xl bg-orange-50 border border-orange-200 shadow-sm">
+    <div className="text-center font-sans p-3 rounded-xl bg-orange-50 border border-orange-200 shadow-sm">
       <h2 className="text-sm font-bold text-orange-900 mb-3 tracking-wide uppercase">
         Radha Naam Jap Kirtan
       </h2>

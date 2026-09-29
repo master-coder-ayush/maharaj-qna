@@ -7,7 +7,7 @@ export default function JoinWhatsapp() {
 const [whatsappPopupOpen, setWhatsappPopupOpen] = useState(false);
   return (
     <>
-        <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 shadow-sm flex flex-col items-center text-center gap-3">
+        <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 shadow-sm flex flex-col items-center text-center gap-3">
         <h3 className="text-sm font-bold text-orange-900 uppercase tracking-wide">
             Devotee Community
         </h3>

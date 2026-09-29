@@ -13,8 +13,8 @@ export default function Footer() {
       .catch(() => {});
   }, []);
   return (
-    <footer className="w-full bg-orange-50/50 border-t border-orange-100 mt-12">
-      <div className="max-w-7xl mx-auto px-4 py-12 flex flex-col gap-6">
+    <footer className="w-full bg-orange-50/50 border-t border-orange-100 mt-6">
+      <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col gap-6">
         {/* Top Section: Logo & Visitor Counter */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-orange-200/60">
           <div className="flex flex-col gap-1.5">

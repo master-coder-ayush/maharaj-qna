@@ -345,7 +345,7 @@ export default function Home() {
           )}
 
         {/* About Section */}
-        <div className="flex flex-col gap-6 mt-12">
+        <div className="flex flex-col gap-6 mt-8">
           <div className="text-center max-w-xl mx-auto">
             <span className="font-semibold uppercase tracking-wider text-orange-600 text-xs">
               Divine Knowledge Architecture
