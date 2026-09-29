@@ -60,32 +60,32 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white px-4 py-4">
-      <div className="mx-auto max-w-4xl space-y-10">
+    <main className="min-h-screen bg-white px-3 sm:px-4 py-3 sm:py-4">
+      <div className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
         {/* Hero */}
-        <section className="relative overflow-hidden rounded-xl bg-linear-to-b from-orange-50/50 via-stone-50 to-white p-8 shadow-md border border-orange-100">
-          <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-orange-100 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-amber-100 blur-2xl pointer-events-none" />
+        <section className="relative overflow-hidden rounded-xl border border-orange-100 bg-linear-to-b from-orange-50/60 via-stone-50 to-white p-4 sm:p-6 lg:p-7 shadow-sm">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 sm:h-48 sm:w-48 rounded-full bg-orange-100 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-10 -left-10 h-28 w-28 sm:h-40 sm:w-40 rounded-full bg-amber-100 blur-2xl" />
 
-          <div className="relative z-10 text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-900 font-medium text-xs shadow-sm mb-4">
+          <div className="relative z-10 mx-auto max-w-3xl text-center">
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-orange-900 shadow-sm">
               <span>राधे राधे 🙏</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
+            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold leading-tight tracking-tight text-gray-900">
               <span className="text-orange-600">Contact Us</span>
             </h1>
 
-            <p className="text-xl font-semibold text-gray-800">
+            <p className="mt-2 text-lg sm:text-xl font-semibold text-gray-800">
               हमसे संपर्क करें
             </p>
 
-            <p className="text-sm sm:text-base text-gray-600 mt-3 leading-relaxed max-w-2xl mx-auto">
+            <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-[15px] leading-7 text-gray-600">
               Have a question, suggestion, or feedback about this website? Feel
               free to reach out to us.
             </p>
 
-            <p className="text-sm text-gray-600 mt-2 leading-relaxed">
+            <p className="mt-2 text-sm sm:text-[15px] leading-7 text-gray-600">
               वेबसाइट से जुड़ा कोई प्रश्न, सुझाव या प्रतिक्रिया हो तो हमसे
               संपर्क करें।
             </p>
@@ -93,168 +93,134 @@ export default function ContactPage() {
         </section>
 
         {/* Contact information + form */}
-        <section className="grid grid-cols-1 md:grid-cols-5 gap-6">
+        <section className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-5 md:gap-6">
           {/* Contact information */}
-          <div className="md:col-span-2 space-y-6">
-            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100">
-              <span className="font-semibold uppercase tracking-wider text-orange-600 text-xs">
+          <div className="space-y-4 sm:space-y-5 md:col-span-2">
+            {/* Intro */}
+            <div className="rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-orange-600">
                 Get In Touch
               </span>
 
-              <h2 className="text-2xl font-bold text-gray-900 mt-1">
+              <h2 className="mt-1 text-xl sm:text-2xl font-bold text-gray-900">
                 संपर्क करें
               </h2>
 
-              <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-[15px] leading-7 text-gray-600">
                 We would be happy to hear from you. You can send us your
                 question or feedback using the form.
               </p>
 
-              <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-[15px] leading-7 text-gray-600">
                 आप नीचे दिए गए फॉर्म के माध्यम से अपना प्रश्न या सुझाव हमें भेज
                 सकते हैं।
               </p>
             </div>
+
             {/* Email */}
-            <div className="p-6 rounded-xl bg-orange-50 border border-orange-100">
-              <div className="w-11 h-11 rounded-xl bg-orange-100 flex items-center justify-center text-orange-700 mb-4">
+            <div className="rounded-xl border border-orange-100 bg-orange-50 p-4 sm:p-5">
+              <div className="mb-3 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
                 ✉
               </div>
 
-              <h3 className="text-lg font-bold text-gray-900">Email</h3>
+              <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                Email
+              </h3>
 
-              <p className="text-xs text-orange-700 font-medium mt-1">ईमेल</p>
+              <p className="mt-1 text-xs font-medium text-orange-700">ईमेल</p>
 
               <a
                 href="mailto:guptaayush212004@gmail.com"
-                className="inline-block text-sm text-gray-700 hover:text-orange-600 break-all mt-3 transition-colors"
+                className="mt-2 inline-block text-sm sm:text-[15px] text-gray-700 hover:text-orange-600 break-all transition-colors"
               >
                 guptaayush212004@gmail.com
               </a>
             </div>
+
             {/* Social Links */}
-            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100">
-              <h3 className="text-lg font-bold text-gray-900">
+            <div className="rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm">
+              <h3 className="text-base sm:text-lg font-bold text-gray-900">
                 Connect With Us
               </h3>
-              <p className="text-xs text-orange-700 font-medium mt-1">
+
+              <p className="mt-1 text-xs font-medium text-orange-700">
                 सोशल मीडिया
               </p>
-              <div className="mt-4 space-y-3">
+
+              <div className="mt-3 space-y-2">
                 {/* LinkedIn */}
                 <a
                   href="https://www.linkedin.com/in/ayush-gupta-0a7126211/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-gray-700 hover:text-orange-600 transition-colors"
+                  className="flex min-h-10 items-center gap-3 rounded-lg px-1 text-sm sm:text-[15px] text-gray-700 hover:text-orange-600 transition-colors"
                 >
-                  <span className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-700 font-bold">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 font-bold text-orange-700">
                     in
                   </span>
                   <span>LinkedIn</span>
                 </a>
+
                 {/* Reddit */}
                 <a
                   href="https://www.reddit.com/user/One_Bumblebee_3189/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-gray-700 hover:text-orange-600 transition-colors"
+                  className="flex min-h-10 items-center gap-3 rounded-lg px-1 text-sm sm:text-[15px] text-gray-700 hover:text-orange-600 transition-colors"
                 >
-                  <span className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-700 font-bold">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 font-bold text-orange-700">
                     r/
                   </span>
                   <span>Reddit</span>
                 </a>
               </div>
             </div>
+
             {/* Purpose */}
-            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100">
-              <h3 className="text-lg font-bold text-gray-900">
+            <div className="rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm">
+              <h3 className="text-base sm:text-lg font-bold text-gray-900">
                 Your Questions Matter
               </h3>
 
-              <p className="text-sm text-gray-600 mt-2 leading-relaxed">
+              <p className="mt-2 text-sm sm:text-[15px] leading-7 text-gray-600">
                 Whether you have a technical issue, a suggestion for the
                 website, or something you would like us to know, feel free to
                 reach out.
               </p>
 
-              <p className="text-sm text-gray-600 mt-3 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-[15px] leading-7 text-gray-600">
                 वेबसाइट में कोई समस्या, सुझाव या अन्य कोई बात साझा करनी हो, तो
                 निःसंकोच हमें लिखें।
               </p>
             </div>
-            {/* Free Service & Support */}
-            {/* <div className="p-6 rounded-xl bg-orange-50 border border-orange-100">
-              
-              <div className="w-11 h-11 rounded-xl bg-orange-100 flex items-center justify-center text-orange-700 mb-4">
-                
-                🙏
-              </div>
-              <h3 className="text-lg font-bold text-gray-900">
-                
-                A Free Service
-              </h3>
-              <p className="text-xs text-orange-700 font-medium mt-1">
-                
-                यह सेवा निःशुल्क है
-              </p>
-              <p className="text-sm text-gray-600 mt-3 leading-relaxed">
-                
-                This website is created and maintained as a free service to help
-                people easily find relevant spiritual teachings from Maharaj
-                Ji's original videos.
-              </p>
-              <p className="text-sm text-gray-600 mt-3 leading-relaxed">
-                
-                यह वेबसाइट लोगों को महाराज जी के मूल वीडियो में प्रासंगिक
-                आध्यात्मिक शिक्षाएँ आसानी से खोजने में सहायता करने के लिए
-                निःशुल्क सेवा के रूप में बनाई और संचालित की गई है।
-              </p>
-              <div className="mt-4 pt-4 border-t border-orange-200">
-                
-                <p className="text-sm text-gray-700 leading-relaxed">
-                  
-                  If you would like to support this service through a donation
-                  or contribute in any way, please contact us using the
-                  form.
-                </p>
-                <p className="text-sm text-gray-700 mt-2 leading-relaxed">
-                  
-                  यदि आप इस सेवा के लिए किसी प्रकार का सहयोग या दान देना चाहते
-                  हैं, तो कृपया नीचे दिए गए फॉर्म के माध्यम से हमसे संपर्क
-                  करें।
-                </p>
-              </div>
-            </div> */}
           </div>
 
           {/* Contact form */}
           <div className="md:col-span-3">
-            <div className="p-6 sm:p-8 rounded-xl bg-white shadow-md border border-orange-100">
-              <div className="mb-6">
-                <span className="font-semibold uppercase tracking-wider text-orange-600 text-xs">
+            <div className="rounded-xl border border-orange-100 bg-white p-4 sm:p-6 lg:p-7 shadow-md">
+              <div className="mb-5 sm:mb-6">
+                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-orange-600">
                   Send a Message
                 </span>
 
-                <h2 className="text-2xl font-bold text-gray-900 mt-1">
+                <h2 className="mt-1 text-xl sm:text-2xl font-bold text-gray-900">
                   अपना संदेश भेजें
                 </h2>
 
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="mt-2 text-sm sm:text-[15px] leading-6 text-gray-500">
                   Fill in the details below and we will receive your message.
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                 {/* Name */}
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-medium text-gray-800 mb-1.5"
+                    className="mb-1.5 block text-sm font-medium text-gray-800"
                   >
                     Name
-                    <span className="text-gray-500 font-normal"> (नाम)</span>
+                    <span className="font-normal text-gray-500"> (नाम)</span>
                   </label>
 
                   <input
@@ -265,7 +231,8 @@ export default function ContactPage() {
                     placeholder="Enter your name"
                     disabled={loading}
                     maxLength={100}
-                    className="w-full rounded-xl border border-orange-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400 disabled:bg-gray-50"
+                    autoComplete="name"
+                    className="w-full rounded-xl border border-orange-200 bg-white px-3.5 sm:px-4 py-3 text-sm sm:text-[15px] text-gray-900 placeholder:text-gray-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200 disabled:bg-gray-50"
                   />
                 </div>
 
@@ -273,10 +240,11 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="phone"
-                    className="block text-sm font-medium text-gray-800 mb-1.5"
+                    className="mb-1.5 block text-sm font-medium text-gray-800"
                   >
                     Phone Number
-                    <span className="text-gray-500 font-normal">
+                    <span className="font-normal text-gray-500">
+                      {" "}
                       (फोन नंबर)
                     </span>
                   </label>
@@ -289,7 +257,8 @@ export default function ContactPage() {
                     placeholder="Enter your phone number"
                     disabled={loading}
                     maxLength={20}
-                    className="w-full rounded-xl border border-orange-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400 disabled:bg-gray-50"
+                    autoComplete="tel"
+                    className="w-full rounded-xl border border-orange-200 bg-white px-3.5 sm:px-4 py-3 text-sm sm:text-[15px] text-gray-900 placeholder:text-gray-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200 disabled:bg-gray-50"
                   />
                 </div>
 
@@ -297,10 +266,11 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="query"
-                    className="block text-sm font-medium text-gray-800 mb-1.5"
+                    className="mb-1.5 block text-sm font-medium text-gray-800"
                   >
                     Your Query
-                    <span className="text-gray-500 font-normal">
+                    <span className="font-normal text-gray-500">
+                      {" "}
                       (आपका प्रश्न)
                     </span>
                   </label>
@@ -313,20 +283,20 @@ export default function ContactPage() {
                     disabled={loading}
                     maxLength={5000}
                     rows={6}
-                    className="w-full resize-none rounded-xl border border-orange-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400 disabled:bg-gray-50"
+                    className="w-full resize-none rounded-xl border border-orange-200 bg-white px-3.5 sm:px-4 py-3 text-sm sm:text-[15px] text-gray-900 placeholder:text-gray-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200 disabled:bg-gray-50"
                   />
                 </div>
 
                 {/* Error */}
                 {error && (
-                  <div className="rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-600">
+                  <div className="rounded-xl border border-red-100 bg-red-50 px-3.5 sm:px-4 py-3 text-sm text-red-600">
                     {error}
                   </div>
                 )}
 
                 {/* Success */}
                 {success && (
-                  <div className="rounded-xl bg-green-50 border border-green-100 px-4 py-3 text-sm text-green-700">
+                  <div className="rounded-xl border border-green-100 bg-green-50 px-3.5 sm:px-4 py-3 text-sm text-green-700">
                     {success}
                   </div>
                 )}
@@ -337,30 +307,31 @@ export default function ContactPage() {
                   disabled={
                     loading || !name.trim() || !phone.trim() || !query.trim()
                   }
-                  className="w-full h-12 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-orange-600 text-sm font-medium text-white shadow-md transition-colors hover:bg-orange-700 active:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loading ? "Sending..." : "Send Message"}
                 </button>
               </form>
-              <p className="text-xs text-gray-500 mt-4 text-center leading-relaxed">
-                Your contact details are used only to respond to your message and are not
-                published on this website.
+
+              <p className="mt-4 text-center text-[11px] sm:text-xs leading-relaxed text-gray-500">
+                Your contact details are used only to respond to your message
+                and are not published on this website.
               </p>
             </div>
           </div>
         </section>
 
         {/* Bottom message */}
-        <section className="text-center py-6">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-orange-100 text-orange-900 text-sm font-medium">
+        <section className="py-2 sm:py-3 text-center">
+          <div className="inline-flex items-center rounded-full bg-orange-100 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-orange-900">
             राधे राधे 🙏
           </div>
 
-          <p className="text-sm text-gray-500 mt-3">
+          <p className="mt-3 text-sm sm:text-[15px] leading-6 text-gray-500">
             Thank you for visiting and supporting this service.
           </p>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-1 text-sm sm:text-[15px] leading-6 text-gray-500">
             इस सेवा से जुड़ने और अपना समय देने के लिए धन्यवाद।
           </p>
         </section>

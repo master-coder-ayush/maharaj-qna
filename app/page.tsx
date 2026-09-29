@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState, useRef } from "react";
+import { FormEvent, useRef, useState } from "react";
 
 const MAX_QUERY_LENGTH = 500;
 
@@ -47,15 +47,21 @@ export default function Home() {
 
   async function executeSearch(searchQuery: string) {
     const cleanQuery = searchQuery.trim();
+
     if (!cleanQuery || loading) return;
+
     if (cleanQuery.length > MAX_QUERY_LENGTH) {
-      setError(`Query cannot be longer than ${MAX_QUERY_LENGTH} characters.`);
+      setError(
+        `Query cannot be longer than ${MAX_QUERY_LENGTH} characters.`,
+      );
+
       setTimeout(() => {
         errorRef.current?.scrollIntoView({
           behavior: "smooth",
           block: "center",
         });
       }, 300);
+
       return;
     }
 
@@ -93,7 +99,9 @@ export default function Home() {
         const resultData = await resultResponse.json();
 
         if (!resultResponse.ok) {
-          throw new Error(resultData.error || "Failed to check search status");
+          throw new Error(
+            resultData.error || "Failed to check search status",
+          );
         }
 
         if (resultData.status === "pending") {
@@ -120,23 +128,30 @@ export default function Home() {
               });
             }, 200);
           }
+
           break;
         }
 
         if (resultData.status === "failed") {
-          throw new Error(resultData.error || "Search processing failed");
+          throw new Error(
+            resultData.error || "Search processing failed",
+          );
         }
 
         throw new Error("Unknown queue status");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      setError(
+        err instanceof Error ? err.message : "Something went wrong",
+      );
+
       setTimeout(() => {
         errorRef.current?.scrollIntoView({
           behavior: "smooth",
           block: "center",
         });
       }, 300);
+
       setStatus("");
     } finally {
       setLoading(false);
@@ -158,80 +173,90 @@ export default function Home() {
     chapterId: number,
   ) {
     const url = `https://youtu.be/${youtubeId}?t=${startTime}`;
+
     navigator.clipboard.writeText(url);
+
     setCopiedId(chapterId);
+
     setTimeout(() => setCopiedId(null), 2000);
   }
 
   return (
-    <main className="min-h-screen bg-white px-4 py-4">
-      <div className="mx-auto max-w-4xl space-y-10">
+    <main className="min-h-screen bg-white px-3 sm:px-4 py-3 sm:py-4">
+      <div className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
         {/* Header & Hero Search Section */}
-        <div className="relative overflow-hidden rounded-xl bg-linear-to-b from-orange-50/50 via-stone-50 to-white p-8 shadow-md border border-orange-100">
-          <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-orange-100 blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-amber-100 blur-2xl pointer-events-none"></div>
+        <section className="relative overflow-hidden rounded-xl border border-orange-100 bg-linear-to-b from-orange-50/60 via-stone-50 to-white p-4 sm:p-6 lg:p-7 shadow-sm">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 sm:h-48 sm:w-48 rounded-full bg-orange-100 blur-3xl" />
 
-          <div className="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-900 font-medium text-xs shadow-sm mb-4">
+          <div className="pointer-events-none absolute -bottom-10 -left-10 h-28 w-28 sm:h-40 sm:w-40 rounded-full bg-amber-100 blur-2xl" />
+
+          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
+            {/* Badge */}
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-orange-900 shadow-sm">
               <span>AI-Powered Semantic Search</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
+            {/* Title */}
+            <h1 className="mb-3 text-2xl sm:text-3xl lg:text-[34px] font-extrabold leading-tight tracking-tight text-gray-900">
               <span className="text-orange-600">राधे राधे</span> | एकांतिक
               वार्तालाप खोज
             </h1>
 
-            <p className="text-gray-600 text-sm sm:text-base max-w-2xl mb-3">
+            {/* Description */}
+            <p className="mb-3 max-w-2xl text-sm sm:text-[15px] leading-7 text-gray-600">
               Ask your spiritual or life questions in Hindi, English, or
-              Hinglish. We search through Ekantik Vartalap to find the relevant
-              moments where Pujya Maharaj Ji answered questions related to
-              yours.
+              Hinglish. We search through Ekantik Vartalap to find the
+              relevant moments where Pujya Maharaj Ji answered questions
+              related to yours.
             </p>
 
-            <p className="text-gray-700 text-xs sm:text-sm max-w-2xl mb-8 font-medium">
+            <p className="mb-5 sm:mb-7 max-w-2xl text-xs sm:text-sm leading-6 text-gray-700 font-medium">
               We do not generate AI answers. AI is only used to find the
               relevant words of Maharaj Ji from the original videos, with the
               exact video moment and timestamp. (क्योंकि महाराज जी के शब्दों
               जैसा उत्तर कोई AI कभी नहीं दे सकता।)
             </p>
 
+            {/* Search Form */}
             <form
               onSubmit={handleSearch}
-              className="w-full relative flex flex-col sm:flex-row items-stretch gap-2 p-2 rounded-2xl bg-white shadow-xl border border-orange-200"
+              className="relative flex w-full flex-col gap-2 rounded-xl sm:rounded-2xl border border-orange-200 bg-white p-2 shadow-xl sm:flex-row"
             >
-              <div className="relative flex-1 flex items-center min-w-0">
+              <div className="relative flex min-w-0 flex-1 items-center">
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="उदा. मन एकाग्र कैसे करें? / How to overcome anger? / nam jap mein man nahi lagta"
+                  placeholder="उदा. मन एकाग्र कैसे करें? / How to overcome anger?"
                   disabled={loading}
-                  className="w-full bg-transparent px-4 py-3 text-gray-900 placeholder:text-gray-400 text-sm focus:outline-none disabled:bg-gray-50"
+                  maxLength={MAX_QUERY_LENGTH}
+                  className="w-full min-w-0 bg-transparent px-3 sm:px-4 py-3 text-sm sm:text-[15px] leading-6 text-gray-900 placeholder:text-gray-400 focus:outline-none disabled:bg-gray-50"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading || !query.trim()}
-                className="h-12 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors shadow-md shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-11 sm:h-12 w-full sm:w-auto shrink-0 rounded-xl bg-orange-600 px-5 sm:px-6 text-sm font-medium text-white shadow-md transition-colors hover:bg-orange-700 active:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <span>{loading ? "Searching..." : "Search Vartalap"}</span>
+                {loading ? "Searching..." : "Search Vartalap"}
               </button>
             </form>
 
             {/* Quick Topics */}
-            <div className="w-full flex flex-col items-center gap-2 mt-6">
-              <span className="text-xs text-gray-500 font-medium flex items-center gap-1">
-                <span>त्वरित विषय (Instant Topics):</span>
+            <div className="mt-5 sm:mt-6 flex w-full flex-col items-center gap-2">
+              <span className="flex items-center gap-1 text-[11px] sm:text-xs font-medium text-gray-500">
+                तुरंत उत्तर पायें (Instant Questions): Click to search
               </span>
 
-              <div className="flex flex-wrap items-center justify-center gap-2">
+              <div className="flex w-full flex-wrap items-center justify-center gap-2">
                 {QUICK_TOPICS.map((topic) => (
                   <button
                     key={topic}
                     type="button"
                     onClick={() => handleTopicClick(topic)}
-                    className="px-3.5 py-1.5 rounded-full bg-orange-50 hover:bg-orange-600 hover:text-white text-orange-900 text-xs transition-colors shadow-sm border border-orange-200"
+                    disabled={loading}
+                    className="max-w-full rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-[11px] sm:text-xs leading-5 text-orange-900 shadow-sm transition-colors hover:bg-orange-600 hover:text-white active:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {topic}
                   </button>
@@ -239,19 +264,20 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Status / Error feedback */}
+        {/* Status */}
         {status && (
-          <p className="text-center text-sm text-orange-600 animate-pulse font-medium">
+          <p className="text-center text-sm sm:text-[15px] font-medium text-orange-600 animate-pulse">
             {status}
           </p>
         )}
 
+        {/* Error */}
         {error && (
           <p
             ref={errorRef}
-            className="rounded-lg bg-red-50 p-4 text-red-600 text-sm text-center"
+            className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-center text-sm text-red-600"
           >
             {error}
           </p>
@@ -259,49 +285,54 @@ export default function Home() {
 
         {/* Results Section */}
         {results.length > 0 && (
-          <div className="space-y-6" ref={resultsRef}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-4">
-              <div>
-                <h2 className="text-xl font-bold text-gray-900">
+          <section className="space-y-5 sm:space-y-6" ref={resultsRef}>
+            <div className="flex flex-col gap-3 border-b border-gray-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <h2 className="text-lg sm:text-xl font-bold leading-snug text-gray-900">
                   शीर्ष संदर्भित वार्तालाप (Top Relevant Moments)
                 </h2>
-                <p className="text-xs text-gray-500">
+
+                <p className="mt-1 text-xs sm:text-sm leading-5 text-gray-500">
                   Semantic AI embeddings ranked by closest doctrinal match to
                   your query
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 bg-orange-50 px-3 py-1.5 rounded-lg text-orange-800 text-xs border border-orange-200 self-start font-medium">
+
+              <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-orange-800">
                 Verified Satsang Archive
               </span>
             </div>
 
-            <div className="space-y-6">
+            {/* Results */}
+            <div className="space-y-4 sm:space-y-6">
               {results.map((result, index) => (
                 <article
                   key={result.chapterId || index}
-                  className="p-5 rounded-xl bg-white border border-orange-100 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col gap-4 relative overflow-hidden group"
+                  className="relative flex flex-col gap-4 overflow-hidden rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:shadow-md"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-md bg-orange-100 text-orange-900 text-xs font-semibold">
+                  {/* Result Header */}
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-md bg-orange-100 px-2.5 py-1 text-[11px] sm:text-xs font-semibold text-orange-900">
                         Result #{index + 1}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 text-xs font-medium flex items-center gap-1">
-                        <span>{result.timestamp}</span>
+
+                      <span className="inline-flex items-center rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] sm:text-xs font-medium text-orange-800">
+                        {result.timestamp}
                       </span>
                     </div>
-                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
-                      <span>
-                        Match: {(result.similarity * 100).toFixed(1)}% relevance
-                      </span>
+
+                    <div className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-amber-900">
+                      Match: {(result.similarity * 100).toFixed(1)}%
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                  {/* Video + Content */}
+                  <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 md:grid-cols-12 md:items-center md:gap-6">
                     {/* Embedded Video */}
-                    <div className="md:col-span-5 relative rounded-lg overflow-hidden shadow-sm aspect-video bg-gray-100">
+                    <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-gray-100 shadow-sm md:col-span-5">
                       <iframe
-                        className="h-full w-full"
+                        className="absolute inset-0 h-full w-full border-0"
                         src={`https://www.youtube.com/embed/${result.youtubeId}?start=${result.startTime}&rel=0`}
                         title={result.question}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -309,24 +340,24 @@ export default function Home() {
                       />
                     </div>
 
-                    {/* Content Details */}
-                    <div className="md:col-span-7 flex flex-col justify-center gap-3">
-                      <h3 className="text-base sm:text-lg font-semibold text-gray-900 leading-snug">
+                    {/* Content */}
+                    <div className="flex min-w-0 flex-col justify-center gap-3 md:col-span-7">
+                      <h3 className="break-words text-base sm:text-lg font-semibold leading-snug text-gray-900">
                         {result.question}
                       </h3>
 
-                      <p className="text-xs text-gray-500 font-medium">
+                      <p className="break-words text-xs sm:text-sm leading-5 text-gray-500 font-medium">
                         {result.videoTitle}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-2 pt-2">
+                      <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:flex-wrap">
                         <a
                           href={`https://youtube.com/watch?v=${result.youtubeId}&t=${result.startTime}s`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors"
+                          className="inline-flex min-h-10 items-center justify-center rounded-full bg-orange-600 px-4 py-2 text-xs sm:text-sm font-medium text-white shadow-sm transition-colors hover:bg-orange-700 active:bg-orange-800"
                         >
-                          <span>Watch from {result.timestamp}</span>
+                          Watch from {result.timestamp}
                         </a>
 
                         <button
@@ -338,13 +369,11 @@ export default function Home() {
                               result.chapterId,
                             )
                           }
-                          className="px-3.5 py-2 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-900 text-xs font-medium flex items-center gap-1.5 transition-colors border border-orange-200"
+                          className="inline-flex min-h-10 items-center justify-center rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs sm:text-sm font-medium text-orange-900 transition-colors hover:bg-orange-100 active:bg-orange-200"
                         >
-                          <span>
-                            {copiedId === result.chapterId
-                              ? "Copied!"
-                              : "Copy Link"}
-                          </span>
+                          {copiedId === result.chapterId
+                            ? "Copied!"
+                            : "Copy Link"}
                         </button>
                       </div>
                     </div>
@@ -352,97 +381,105 @@ export default function Home() {
                 </article>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* Empty state */}
+        {/* Empty State */}
         {!loading &&
           !error &&
           status === "" &&
           query &&
           results.length === 0 && (
-            <p className="text-center text-gray-500 text-sm">
+            <p className="text-center text-sm sm:text-[15px] text-gray-500">
               No results found for your query.
             </p>
           )}
 
         {/* About Section */}
-        <div className="flex flex-col gap-6 mt-8">
-          <div className="text-center max-w-xl mx-auto">
-            <span className="font-semibold uppercase tracking-wider text-orange-600 text-xs">
+        <section className="space-y-5 sm:space-y-6 pt-1 sm:pt-2">
+          <div className="mx-auto max-w-xl text-center">
+            <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-orange-600">
               Divine Knowledge Architecture
             </span>
-            <h2 className="text-2xl font-bold text-gray-900 mt-1">
+
+            <h2 className="mt-1 text-xl sm:text-2xl font-bold text-gray-900">
               About Ekantik Vartalap Search
             </h2>
-            <p className="text-sm text-gray-600 mt-1">
-              A volunteer service using technology to bring spiritual teachings
-              into everyday life.
+
+            <p className="mt-1 text-sm sm:text-[15px] leading-6 text-gray-600">
+              A volunteer service using technology to bring spiritual
+              teachings into everyday life.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
-              {/* <div className="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 mb-1">
-                <span className="material-symbols-outlined text-[28px]">groups</span>
-              </div> */}
-              <h3 className="text-lg font-bold text-gray-900">
+
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
+            {/* Who It Is For */}
+            <div className="flex flex-col gap-3 sm:gap-4 rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm">
+              <h3 className="text-base sm:text-lg font-bold leading-snug text-gray-900">
                 Who It Is For (यह किसके लिए है?)
               </h3>
-              <p className="text-sm text-gray-600">
-                This is for devotees, students, families, and anyone looking for
-                guidance on life's questions - whether it is about
-                relationships, anger, attachment, career, or spiritual practice.
-                Instead of searching through hundreds of hours of videos, you
-                can simply ask your question and find relevant moments from
-                Maharaj Ji's Ekantik Vartalap.
+
+              <p className="text-sm sm:text-[15px] leading-7 text-gray-600">
+                This is for devotees, students, families, and anyone looking
+                for guidance on life&apos;s questions - whether it is about
+                relationships, anger, attachment, career, or spiritual
+                practice. Instead of searching through hundreds of hours of
+                videos, you can simply ask your question and find relevant
+                moments from Maharaj Ji&apos;s Ekantik Vartalap.
               </p>
             </div>
-            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
-              {/* <div className="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 mb-1">
-                <span className="material-symbols-outlined text-[28px]">hub</span>
-              </div> */}
-              <h3 className="text-lg font-bold text-gray-900">
+
+            {/* How It Will Help */}
+            <div className="flex flex-col gap-3 sm:gap-4 rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm">
+              <h3 className="text-base sm:text-lg font-bold leading-snug text-gray-900">
                 How It Will Help You (यह आपकी कैसे मदद करता है?)
               </h3>
-              <p className="text-sm text-gray-600">
+
+              <p className="text-sm sm:text-[15px] leading-7 text-gray-600">
                 You can ask your question in Hindi, English, or Hinglish. Our
                 AI-powered search understands the meaning of your question and
-                finds the most relevant moments from Maharaj Ji's original
-                videos. You get the video along with the exact timestamp where
-                Maharaj Ji talks about your question.
+                finds the most relevant moments from Maharaj Ji&apos;s
+                original videos. You get the video along with the exact
+                timestamp where Maharaj Ji talks about your question.
               </p>
             </div>
-            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
-              {/* <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 mb-1">
-                <span className="material-symbols-outlined text-[28px]">verified_user</span>
-              </div> */}
-              <h3 className="text-lg font-bold text-gray-900">
+
+            {/* Why To Use */}
+            <div className="flex flex-col gap-3 sm:gap-4 rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm">
+              <h3 className="text-base sm:text-lg font-bold leading-snug text-gray-900">
                 Why To Use (इसका उपयोग क्यों करें?)
               </h3>
-              <p className="text-sm text-gray-600">
-                We do not generate AI answers. We help you find Maharaj Ji's
-                original words from his Ekantik Vartalap. There are no ads or
-                distracting content. You can find relevant teachings, open the
-                exact moment in the video, and share it with someone who may
-                find it helpful.
+
+              <p className="text-sm sm:text-[15px] leading-7 text-gray-600">
+                We do not generate AI answers. We help you find Maharaj
+                Ji&apos;s original words from his Ekantik Vartalap. There are
+                no ads or distracting content. You can find relevant
+                teachings, open the exact moment in the video, and share it
+                with someone who may find it helpful.
               </p>
             </div>
-            <div className="p-6 rounded-xl bg-white shadow-sm border border-orange-100 flex flex-col gap-4">
-              {/* <div className="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center mb-1 shadow-sm">
-                <span className="material-symbols-outlined text-[28px]">touch_app</span>
-              </div> */}
-              <h3 className="text-lg font-bold text-gray-900">
+
+            {/* How To Use */}
+            <div className="flex flex-col gap-3 sm:gap-4 rounded-xl border border-orange-100 bg-white p-4 sm:p-5 shadow-sm">
+              <h3 className="text-base sm:text-lg font-bold leading-snug text-gray-900">
                 How To Use (उपयोग करने की विधि)
               </h3>
-              <p className="text-sm text-gray-600">
+
+              <p className="text-sm sm:text-[15px] leading-7 text-gray-600">
                 Simply type your question in Hindi, English, or Hinglish. For
-                example: "How to deal with anger in the family?", "नाम जप में मन
-                नहीं लगता". The most relevant video moments will appear below.
-                Click "Watch from [timestamp]" to open the video from the exact
-                moment Maharaj Ji starts addressing the topic.
+                example: &quot;How to deal with anger in the family?&quot;,
+                &quot;नाम जप में मन नहीं लगता&quot;. The most relevant video
+                moments will appear below. Click &quot;Watch from
+                [timestamp]&quot; to open the video from the exact moment
+                Maharaj Ji starts addressing the topic.
               </p>
             </div>
           </div>
+        </section>
+
+        {/* Bottom */}
+        <div className="py-1 text-center text-sm sm:text-[15px] font-semibold text-orange-700">
+          राधे राधे 🙏
         </div>
       </div>
     </main>
