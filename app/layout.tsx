@@ -7,7 +7,6 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import AnalyticsTracker from "@/components/analytics_tracker";
 
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -48,8 +47,6 @@ export const metadata: Metadata = {
       name: "Ekantik Vartalap",
     },
   ],
-
-  themeColor: "#f54a00",
 
   creator: "Ekantik Vartalap",
   publisher: "Ekantik Vartalap",
@@ -105,7 +102,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport = {
+  themeColor: "#f54a00",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
@@ -114,20 +119,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         <RadheScroll />
         <Navbar />
-        
+
         {/* Main layout container */}
         <div className="flex-1 flex flex-col md:flex-row max-w-7xl mx-auto w-full">
-          
           {/* Main Content Area (Left/Center) */}
-          <main className="flex-1 min-w-0">
-            {children}
-          </main>
+          <main className="flex-1 min-w-0">{children}</main>
 
           {/* Right Sidebar */}
           <aside className="w-full md:w-80 shrink-0 p-2 md:p-3 border-t md:border-t-0 md:border-l border-border border-orange-500">
             <RightAsidebar />
           </aside>
-          
         </div>
 
         <Footer />
