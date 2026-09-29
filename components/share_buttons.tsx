@@ -5,7 +5,7 @@ import { useState } from "react";
 export default function ShareButtons() {
   const [copied, setCopied] = useState(false);
 
-  const shareUrl = "https://ekantikvartalap.in/";
+  const shareUrl = "https://www.ekantikvartalap.in/";
 
   const shareText =
     "राधे राधे 🙏 महाराज जी के एकांतिक वार्तालाप से अपने सवालों से जुड़े उत्तर और शिक्षाएँ खोजें। शायद आपके मन के किसी सवाल का जवाब भी मिल जाए ❤️";

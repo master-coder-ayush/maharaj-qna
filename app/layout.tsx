@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ekantikvartalap.in"),
+  metadataBase: new URL("https://www.ekantikvartalap.in"),
 
   title: {
     default: "Ekantik Vartalap – Premanand Maharaj Ji's Teachings",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "hi_IN",
-    url: "https://ekantikvartalap.in",
+    url: "https://www.ekantikvartalap.in",
     siteName: "Ekantik Vartalap",
     title: "Ekantik Vartalap – Premanand Maharaj Ji's Teachings",
     description:

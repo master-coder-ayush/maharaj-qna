@@ -7,9 +7,9 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       // Non-standard lines like 'llms' are safely injected via 'other'
       other: {
-        llms: "https://your-domain.com/llms.txt",
+        llms: "https://www.ekantikvartalap.in/llms.txt",
       },
     },
-    sitemap: "https://YOUR-DOMAIN.com/sitemap.xml",
+    sitemap: "https://www.ekantikvartalap.in/sitemap.xml",
   };
 }

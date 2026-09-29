@@ -33,7 +33,7 @@ function getBlogs(): Blog[] {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://YOUR-DOMAIN.com";
+  const baseUrl = "https://www.ekantikvartalap.in";
 
   const blogs = getBlogs();
 
