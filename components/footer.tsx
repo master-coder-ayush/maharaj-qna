@@ -104,6 +104,27 @@ export default function Footer() {
             श्री राधा गोविंद कृपा हि केवलम् • Radhe Radhe
           </p>
         </div>
+        <div className="mt-6 flex items-center justify-center gap-4 text-xs text-gray-500">
+        <a
+            href="/llms.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-orange-600 transition-colors"
+        >
+            llms.txt
+        </a>
+
+        <span>•</span>
+
+        <a
+            href="/llms-full.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-orange-600 transition-colors"
+        >
+            llms-full.txt
+        </a>
+        </div>
       </div>
     </footer>
   );

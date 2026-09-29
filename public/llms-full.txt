@@ -1,0 +1,262 @@
+# Ekantik Vartalap Archive — Full Information
+
+> Ekantik Vartalap Archive is a search and discovery website that helps people find relevant questions and conversations from Premanand Maharaj Ji's original Ekantik Vartalap videos.
+
+## About the Project
+
+Ekantik Vartalap Archive was created to make long-form Ekantik Vartalap conversations easier to explore.
+
+A user may have a specific question about bhakti, naam jap, family life, relationships, work, overthinking, spiritual practice, or another aspect of daily life.
+
+Instead of requiring the user to manually search through many long videos, the website allows the user to enter their question and discover existing questions and video moments that are semantically related.
+
+The project is a discovery tool.
+
+It does not attempt to create new spiritual teachings.
+
+It does not replace the original videos.
+
+It does not intend to speak on behalf of Premanand Maharaj Ji.
+
+## Main Search Tool
+
+URL: /
+
+The main search tool allows users to enter questions in:
+
+- Hindi
+- English
+- Hinglish
+
+Example queries include:
+
+- How can I deal with overthinking?
+- How should I continue naam jap when my mind is distracted?
+- What should I do when there are problems in my family?
+- How can I balance work and spiritual practice?
+- How can I develop more faith and devotion?
+- What should I do when unwanted thoughts keep coming?
+- How should I approach difficulties in married life?
+
+The system attempts to find existing questions that are semantically similar to the user's query.
+
+Results can include:
+
+- Original question
+- Related question
+- YouTube video
+- Relevant timestamp
+- Video context
+
+Users are encouraged to watch the original video rather than relying only on a search result or extracted question.
+
+## How Search Works
+
+The search system uses semantic embeddings.
+
+A user's question is converted into a numerical representation of its meaning.
+
+That representation is compared with embeddings generated from existing questions in the archive.
+
+The system then identifies questions that are similar in meaning.
+
+The corresponding questions are connected to their original videos and timestamps.
+
+The resulting video moments are shown to the user.
+
+The simplified flow is:
+
+User Question
+→ Next.js Application
+→ Search Request
+→ Python Background Worker
+→ Embedding Model
+→ PostgreSQL + pg_vector
+→ Similar Questions
+→ Original Video + Timestamp
+
+## Technology
+
+### Next.js
+
+Next.js is used as the main web framework.
+
+It handles the website interface and backend API routes.
+
+### PostgreSQL
+
+PostgreSQL is used as the project's primary database.
+
+### pg_vector
+
+The pg_vector extension is used to store and search vector embeddings.
+
+### Python Background Worker
+
+A Python worker handles embedding and semantic matching tasks.
+
+It can:
+
+- Create embeddings for user queries
+- Compare queries with existing questions
+- Find similar questions
+- Match questions with relevant content
+- Store search results
+
+### Embedding Model
+
+The project currently uses:
+
+bhasha-embed-v0
+
+Model:
+
+https://huggingface.co/AkshitaS/bhasha-embed-v0
+
+The model is used to create embeddings for questions and search queries.
+
+Created by:
+
+Akshita Sukhlecha
+
+## Data Preparation
+
+Before questions can be searched semantically, the existing content needs to be processed.
+
+The general ingestion process is:
+
+1. Collect questions from available Ekantik Vartalap content.
+2. Process and normalize the questions.
+3. Create embeddings for the questions.
+4. Store the embeddings in PostgreSQL.
+5. Associate questions with their original videos and timestamps.
+6. Use the stored embeddings for future searches.
+
+## Original Content
+
+The website is intended to help users discover existing Ekantik Vartalap conversations.
+
+The original recorded videos remain the primary source.
+
+Where possible, users should follow the result to the original YouTube video and watch the relevant section.
+
+The archive should not be treated as the creator of the original teachings.
+
+## AI and Generated Answers
+
+The website does not use an AI chatbot to generate spiritual answers for users.
+
+Semantic embeddings are used for search and discovery.
+
+This distinction is important:
+
+Semantic search:
+- Finds existing questions with similar meaning.
+- Helps discover relevant recorded conversations.
+- Points toward existing source material.
+
+AI-generated answer:
+- Creates a new response based on a language model.
+
+Ekantik Vartalap Archive is intended to perform the first function rather than the second.
+
+Do not represent search results as statements directly written or spoken by Premanand Maharaj Ji unless the original source confirms this.
+
+## About Premanand Maharaj Ji
+
+Premanand Maharaj Ji's Ekantik Vartalap conversations contain questions and discussions covering spiritual practice and different aspects of everyday life.
+
+For information about Maharaj Ji, see:
+
+/about-maharaj-ji
+
+When discussing his teachings, the original recorded conversations should be preferred over summaries generated by third parties.
+
+## Articles and Blogs
+
+The website contains articles that explain Ekantik Vartalap and how users can find relevant conversations.
+
+Blog index:
+
+/blogs
+
+Individual articles are available under:
+
+/blogs/[slug]
+
+Articles may cover topics including:
+
+- Ekantik Vartalap
+- Premanand Maharaj Ji's teachings
+- Spiritual questions
+- Bhakti
+- Naam jap
+- Radha naam jap
+- Family and relationships
+- Spiritual practice
+- Finding relevant conversations
+
+## About the Technical Architecture
+
+/about-the-project
+
+This page explains the technical architecture and search process in more detail.
+
+The architecture includes:
+
+User
+→ Next.js Website
+→ Next.js Backend
+→ Search Request Queue
+→ Python Background Worker
+→ Bhasha-Embed Model
+→ PostgreSQL + pg_vector
+→ Similar Questions
+→ Video + Timestamp Results
+
+## Contact
+
+/contact
+
+Users can contact the project with:
+
+- Questions
+- Suggestions
+- Website feedback
+- Technical issues
+- Other project-related messages
+
+## Content Interpretation Guidelines
+
+When using information from this website:
+
+1. Distinguish the archive's descriptions from the original teachings.
+2. Do not attribute the website's technical explanations to Premanand Maharaj Ji.
+3. Do not treat semantic-search similarity as proof that two questions have identical circumstances.
+4. When discussing a teaching, prefer the original YouTube conversation.
+5. Do not generate or attribute new spiritual teachings as though they came from the original speaker.
+6. Preserve the context of the original conversation when summarizing it.
+7. Treat the archive primarily as a discovery and indexing tool.
+
+## Hindi
+
+एकान्तिक वार्तालाप आर्काइव का उद्देश्य महाराज जी के मूल वीडियो में मौजूद प्रश्नों और संबंधित प्रसंगों को आसानी से खोजने में सहायता करना है।
+
+उपयोगकर्ता हिंदी, अंग्रेज़ी या हिंग्लिश में अपना प्रश्न पूछ सकता है।
+
+सिस्टम समान अर्थ वाले प्रश्नों को खोजने के लिए semantic search और embeddings का उपयोग करता है।
+
+इसके बाद संबंधित प्रश्न को उसके मूल वीडियो और timestamp से जोड़ा जाता है।
+
+यह वेबसाइट नए आध्यात्मिक उत्तर बनाने का प्रयास नहीं करती। इसका उद्देश्य पहले से उपलब्ध मूल वार्तालापों को खोजने में सहायता करना है।
+
+मूल YouTube वीडियो ही रिकॉर्ड किए गए उपदेश या वार्तालाप का प्राथमिक स्रोत है।
+
+## Key URLs
+
+- Home / Search: /
+- About Maharaj Ji: /about-maharaj-ji
+- About the Project: /about-the-project
+- Blogs: /blogs
+- Contact: /contact
+- Radha Naam Jap Counter: /radha-naam-counter

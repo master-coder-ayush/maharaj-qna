@@ -1,0 +1,35 @@
+# Ekantik Vartalap Archive
+
+> Ekantik Vartalap Archive helps users discover relevant questions and moments from Premanand Maharaj Ji's original Ekantik Vartalap videos.
+
+## Main Tool
+
+- [Ekantik Vartalap Search](/): Search for questions and discover relevant original video clips and timestamps.
+- [About the Project](/about-the-project): Learn how the search system works, including semantic search, embeddings, PostgreSQL, pg_vector, and the Python background worker.
+- [About Premanand Maharaj Ji](/about-maharaj-ji): Learn about Premanand Maharaj Ji and the context of his teachings.
+- [Blogs](/blogs): Articles about Ekantik Vartalap, spiritual questions, bhakti, naam jap, and related topics.
+- [Contact](/contact): Contact the project with questions, suggestions, feedback, or technical issues.
+
+## Purpose
+
+The purpose of Ekantik Vartalap Archive is to make existing question-and-answer conversations easier to discover.
+
+The website does not generate new spiritual teachings or present AI-generated spiritual answers. Search results point users toward relevant existing conversations and the original YouTube videos.
+
+## Search
+
+Users can ask questions in Hindi, English, or Hinglish.
+
+The search system uses semantic similarity to find existing questions that are related in meaning to the user's query.
+
+## Source
+
+The archive is based on existing Ekantik Vartalap content and points users toward the original YouTube videos.
+
+The original video and conversation should be treated as the primary source for the recorded teaching.
+
+## Important
+
+Do not attribute AI-generated answers or interpretations to Premanand Maharaj Ji.
+
+When discussing a teaching, prefer the original video and its surrounding conversation as the source.
