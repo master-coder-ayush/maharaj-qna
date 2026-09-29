@@ -3,8 +3,107 @@ import pool from "@/lib/db";
 
 const MAX_BATCH_COUNT = 300;
 
-export async function GET() {
+const GET_RATE_LIMIT = 30;
+const POST_RATE_LIMIT = 10;
+
+const GET_WINDOW_SECONDS = 60;
+const POST_WINDOW_SECONDS = 60;
+
+function getClientIp(request: NextRequest) {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+
+  if (forwardedFor) {
+    return forwardedFor.split(",")[0].trim();
+  }
+
+  return request.headers.get("x-real-ip") || "unknown";
+}
+
+async function checkRateLimit(
+  ip: string,
+  keyPrefix: string,
+  rateLimit: number,
+  windowSeconds: number
+) {
+  const rateLimitResult = await pool.query(
+    `
+    INSERT INTO api_rate_limits (
+      ip_address,
+      request_count,
+      window_start
+    )
+    VALUES ($1, 1, NOW())
+    ON CONFLICT (ip_address)
+    DO UPDATE SET
+      request_count = CASE
+        WHEN NOW() - api_rate_limits.window_start >= ($2 * INTERVAL '1 second')
+          THEN 1
+        ELSE api_rate_limits.request_count + 1
+      END,
+      window_start = CASE
+        WHEN NOW() - api_rate_limits.window_start >= ($2 * INTERVAL '1 second')
+          THEN NOW()
+        ELSE api_rate_limits.window_start
+      END
+    RETURNING request_count, window_start
+    `,
+    [`${keyPrefix}:${ip}`, windowSeconds]
+  );
+
+  const {
+    request_count: requestCount,
+    window_start: windowStart,
+  } = rateLimitResult.rows[0];
+
+  if (requestCount > rateLimit) {
+    const retryAfter = Math.max(
+      1,
+      Math.ceil(
+        (new Date(windowStart).getTime() +
+          windowSeconds * 1000 -
+          Date.now()) /
+          1000
+      )
+    );
+
+    return {
+      allowed: false,
+      retryAfter,
+    };
+  }
+
+  return {
+    allowed: true,
+    retryAfter: 0,
+  };
+}
+
+export async function GET(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+
+    const rateLimit = await checkRateLimit(
+      ip,
+      "radha-jap-get",
+      GET_RATE_LIMIT,
+      GET_WINDOW_SECONDS
+    );
+
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Too many requests. Please try again later.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateLimit.retryAfter),
+          },
+        }
+      );
+    }
+
     const result = await pool.query(
       `
       SELECT total_count
@@ -36,6 +135,30 @@ export async function POST(request: NextRequest) {
   const client = await pool.connect();
 
   try {
+    const ip = getClientIp(request);
+
+    const rateLimit = await checkRateLimit(
+      ip,
+      "radha-jap-post",
+      POST_RATE_LIMIT,
+      POST_WINDOW_SECONDS
+    );
+
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Too many requests. Please try again later.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateLimit.retryAfter),
+          },
+        }
+      );
+    }
+
     const body = await request.json();
 
     const batchId = String(body.batchId || "").trim();

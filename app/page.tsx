@@ -2,6 +2,8 @@
 
 import { FormEvent, useState, useRef } from "react";
 
+const MAX_QUERY_LENGTH = 500;
+
 type SearchResult = {
   chapterId: number;
   question: string;
@@ -41,10 +43,21 @@ export default function Home() {
   const [copiedId, setCopiedId] = useState<number | null>(null);
 
   const resultsRef = useRef<HTMLDivElement>(null);
+  const errorRef = useRef<HTMLParagraphElement>(null);
 
   async function executeSearch(searchQuery: string) {
     const cleanQuery = searchQuery.trim();
     if (!cleanQuery || loading) return;
+    if (cleanQuery.length > MAX_QUERY_LENGTH) {
+      setError(`Query cannot be longer than ${MAX_QUERY_LENGTH} characters.`);
+      setTimeout(() => {
+        errorRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 300);
+      return;
+    }
 
     setQuery(cleanQuery);
     setLoading(true);
@@ -118,6 +131,12 @@ export default function Home() {
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
+      setTimeout(() => {
+        errorRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 300);
       setStatus("");
     } finally {
       setLoading(false);
@@ -230,7 +249,10 @@ export default function Home() {
         )}
 
         {error && (
-          <p className="rounded-lg bg-red-50 p-4 text-red-600 text-sm text-center">
+          <p
+            ref={errorRef}
+            className="rounded-lg bg-red-50 p-4 text-red-600 text-sm text-center"
+          >
             {error}
           </p>
         )}
