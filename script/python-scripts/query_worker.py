@@ -14,7 +14,7 @@ MODEL_NAME = "bhasha-embed"
 MODEL_PATH = "./models/bhasha-embed"
 STRATEGY = "question_only"
 
-POLL_INTERVAL = 2  # seconds
+POLL_INTERVAL = 0.25  # seconds
 RESULT_LIMIT = 5
 
 
