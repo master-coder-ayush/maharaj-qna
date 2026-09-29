@@ -23,13 +23,33 @@ MODELS = {
 # Database
 # ============================================================
 
-def get_db_connection():
-    return psycopg2.connect(
-        os.getenv(
-            "DATABASE_URL",
-            "postgresql://user:password@localhost:5432/your_db"
+def get_db_connection(database_url):
+    if not database_url:
+        raise ValueError(
+            "Database URL is missing."
         )
-    )
+
+    return psycopg2.connect(database_url)
+
+
+def get_database_connections():
+    local_url = os.getenv("DATABASE_URL_LOCAL")
+    production_url = os.getenv("DATABASE_URL_PRODUCTION")
+
+    if not local_url:
+        raise ValueError(
+            "DATABASE_URL_LOCAL is not configured."
+        )
+
+    if not production_url:
+        raise ValueError(
+            "DATABASE_URL_PRODUCTION is not configured."
+        )
+
+    return {
+        "LOCAL": get_db_connection(local_url),
+        "PRODUCTION": get_db_connection(production_url),
+    }
 
 
 # ============================================================
@@ -41,7 +61,8 @@ def encode_text(model, text, model_name):
     Generate normalized embedding using the locally
     loaded model.
 
-    No embedding dimension is hardcoded.
+    The embedding is generated ONCE and then inserted
+    into both databases.
     """
 
     if model_name == "multilingual-e5":
@@ -58,13 +79,6 @@ def encode_text(model, text, model_name):
 # ============================================================
 
 def register_model(cur, model_name, local_path, dimension):
-    """
-    Register the model in embedding_models.
-
-    The dimension is automatically detected from
-    the locally loaded model.
-    """
-
     cur.execute(
         """
         SELECT dimensions
@@ -113,6 +127,35 @@ def register_model(cur, model_name, local_path, dimension):
 
 
 # ============================================================
+# Check Existing Embedding
+# ============================================================
+
+def embedding_exists(
+    cur,
+    chapter_id,
+    model_name,
+    strategy
+):
+    cur.execute(
+        """
+        SELECT 1
+        FROM chapter_embeddings
+        WHERE chapter_id = %s
+          AND model_id = %s
+          AND strategy = %s
+        LIMIT 1;
+        """,
+        (
+            chapter_id,
+            model_name,
+            strategy
+        )
+    )
+
+    return cur.fetchone() is not None
+
+
+# ============================================================
 # Insert Embedding
 # ============================================================
 
@@ -123,26 +166,22 @@ def insert_embedding(
     strategy,
     embedding
 ):
-    """
-    Insert embedding into the dynamic chapter_embeddings table.
-    """
-
     cur.execute(
         """
         INSERT INTO chapter_embeddings
-            (
-                chapter_id,
-                model_id,
-                strategy,
-                embedding
-            )
+        (
+            chapter_id,
+            model_id,
+            strategy,
+            embedding
+        )
         VALUES
-            (
-                %s,
-                %s,
-                %s,
-                %s::vector
-            )
+        (
+            %s,
+            %s,
+            %s,
+            %s::vector
+        )
         ON CONFLICT (chapter_id, model_id, strategy)
         DO NOTHING;
         """,
@@ -178,28 +217,25 @@ def main(model_name):
 
     if not os.path.isdir(local_path):
         raise FileNotFoundError(
-            f"Local model not found:\n{local_path}\n\n"
-            f"Download the model first using model_download.py"
+            f"Local model not found:\n"
+            f"{local_path}\n\n"
+            f"Download the model first."
         )
 
     print("=" * 60)
-    print(f"Loading LOCAL model")
+    print("Loading LOCAL model")
     print(f"Model name : {model_name}")
     print(f"Path       : {local_path}")
     print("=" * 60)
 
     # --------------------------------------------------------
-    # Load model ONLY from local path
+    # Load model ONCE
     # --------------------------------------------------------
 
     model = SentenceTransformer(
         local_path,
         local_files_only=True
     )
-
-    # --------------------------------------------------------
-    # Automatically detect embedding dimension
-    # --------------------------------------------------------
 
     dimension = model.get_sentence_embedding_dimension()
 
@@ -212,32 +248,47 @@ def main(model_name):
     print()
 
     # --------------------------------------------------------
-    # Database
+    # Connect to BOTH databases
     # --------------------------------------------------------
 
-    conn = get_db_connection()
-    cur = conn.cursor()
+    connections = get_database_connections()
+
+    cursors = {
+        name: conn.cursor()
+        for name, conn in connections.items()
+    }
 
     try:
 
         # ----------------------------------------------------
-        # Register / validate model
+        # Register / validate model in BOTH databases
         # ----------------------------------------------------
 
-        register_model(
-            cur,
-            model_name,
-            local_path,
-            dimension
-        )
+        for database_name, cur in cursors.items():
 
-        conn.commit()
+            print(
+                f"[{database_name}] "
+                f"Registering model..."
+            )
+
+            register_model(
+                cur,
+                model_name,
+                local_path,
+                dimension
+            )
+
+            connections[database_name].commit()
 
         # ----------------------------------------------------
-        # Fetch chapters
+        # Fetch chapters from LOCAL
+        #
+        # Local is used as the source for chapters.
         # ----------------------------------------------------
 
-        cur.execute(
+        local_cur = cursors["LOCAL"]
+
+        local_cur.execute(
             """
             SELECT
                 id,
@@ -248,9 +299,12 @@ def main(model_name):
             """
         )
 
-        chapters = cur.fetchall()
+        chapters = local_cur.fetchall()
 
-        print(f"Found {len(chapters)} chapters")
+        print(
+            f"Found {len(chapters)} chapters in LOCAL database"
+        )
+
         print()
 
         # ----------------------------------------------------
@@ -273,85 +327,214 @@ def main(model_name):
             )
 
             # =================================================
-            # 1. QUESTION ONLY
+            # QUESTION ONLY
             # =================================================
 
-            vec_question = encode_text(
-                model,
-                title,
-                model_name
-            )
-
-            # Verify dimension dynamically
-            if len(vec_question) != dimension:
-                raise ValueError(
-                    f"Dimension error for chapter "
-                    f"{chapter_id} question_only: "
-                    f"expected {dimension}, "
-                    f"got {len(vec_question)}"
-                )
-
-            insert_embedding(
-                cur,
+            existing_local = embedding_exists(
+                cursors["LOCAL"],
                 chapter_id,
                 model_name,
-                "question_only",
-                vec_question
+                "question_only"
             )
 
-            # =================================================
-            # 2. QUESTION + ANSWER
-            # =================================================
-
-            text_qa = (
-                f"Question: {title}\n"
-                f"Answer: {transcript[:2000]}"
-            )
-
-            vec_qa = encode_text(
-                model,
-                text_qa,
-                model_name
-            )
-
-            # Verify dimension dynamically
-            if len(vec_qa) != dimension:
-                raise ValueError(
-                    f"Dimension error for chapter "
-                    f"{chapter_id} question_and_answer: "
-                    f"expected {dimension}, "
-                    f"got {len(vec_qa)}"
-                )
-
-            insert_embedding(
-                cur,
+            existing_production = embedding_exists(
+                cursors["PRODUCTION"],
                 chapter_id,
                 model_name,
-                "question_and_answer",
-                vec_qa
+                "question_only"
             )
+
+            if not existing_local or not existing_production:
+
+                # Generate ONLY ONCE
+                vec_question = encode_text(
+                    model,
+                    title,
+                    model_name
+                )
+
+                if len(vec_question) != dimension:
+                    raise ValueError(
+                        f"Dimension error for chapter "
+                        f"{chapter_id} question_only: "
+                        f"expected {dimension}, "
+                        f"got {len(vec_question)}"
+                    )
+
+                # Insert into LOCAL if missing
+                if not existing_local:
+
+                    insert_embedding(
+                        cursors["LOCAL"],
+                        chapter_id,
+                        model_name,
+                        "question_only",
+                        vec_question
+                    )
+
+                    print(
+                        "  -> question_only inserted LOCAL"
+                    )
+
+                else:
+                    print(
+                        "  -> question_only already exists LOCAL"
+                    )
+
+                # Insert SAME VECTOR into PRODUCTION
+                if not existing_production:
+
+                    insert_embedding(
+                        cursors["PRODUCTION"],
+                        chapter_id,
+                        model_name,
+                        "question_only",
+                        vec_question
+                    )
+
+                    print(
+                        "  -> question_only inserted PRODUCTION"
+                    )
+
+                else:
+                    print(
+                        "  -> question_only already exists PRODUCTION"
+                    )
+
+            else:
+
+                print(
+                    "  -> question_only already exists "
+                    "LOCAL + PRODUCTION, skipping"
+                )
+
+            # =================================================
+            # QUESTION + ANSWER
+            # =================================================
+
+            existing_local = embedding_exists(
+                cursors["LOCAL"],
+                chapter_id,
+                model_name,
+                "question_and_answer"
+            )
+
+            existing_production = embedding_exists(
+                cursors["PRODUCTION"],
+                chapter_id,
+                model_name,
+                "question_and_answer"
+            )
+
+            if not existing_local or not existing_production:
+
+                text_qa = (
+                    f"Question: {title}\n"
+                    f"Answer: {transcript[:2000]}"
+                )
+
+                # Generate ONLY ONCE
+                vec_qa = encode_text(
+                    model,
+                    text_qa,
+                    model_name
+                )
+
+                if len(vec_qa) != dimension:
+                    raise ValueError(
+                        f"Dimension error for chapter "
+                        f"{chapter_id} question_and_answer: "
+                        f"expected {dimension}, "
+                        f"got {len(vec_qa)}"
+                    )
+
+                # LOCAL
+                if not existing_local:
+
+                    insert_embedding(
+                        cursors["LOCAL"],
+                        chapter_id,
+                        model_name,
+                        "question_and_answer",
+                        vec_qa
+                    )
+
+                    print(
+                        "  -> question_and_answer "
+                        "inserted LOCAL"
+                    )
+
+                else:
+
+                    print(
+                        "  -> question_and_answer "
+                        "already exists LOCAL"
+                    )
+
+                # PRODUCTION
+                if not existing_production:
+
+                    insert_embedding(
+                        cursors["PRODUCTION"],
+                        chapter_id,
+                        model_name,
+                        "question_and_answer",
+                        vec_qa
+                    )
+
+                    print(
+                        "  -> question_and_answer "
+                        "inserted PRODUCTION"
+                    )
+
+                else:
+
+                    print(
+                        "  -> question_and_answer "
+                        "already exists PRODUCTION"
+                    )
+
+            else:
+
+                print(
+                    "  -> question_and_answer already exists "
+                    "LOCAL + PRODUCTION, skipping"
+                )
 
             # ------------------------------------------------
             # Commit every 50 chapters
             # ------------------------------------------------
 
             if index % 50 == 0:
-                conn.commit()
-                print("  -> committed")
+
+                for conn in connections.values():
+                    conn.commit()
+
+                print(
+                    "  -> committed LOCAL + PRODUCTION"
+                )
 
         # ----------------------------------------------------
         # Final commit
         # ----------------------------------------------------
 
-        conn.commit()
+        for conn in connections.values():
+            conn.commit()
 
     except Exception:
-        conn.rollback()
+
+        for conn in connections.values():
+            conn.rollback()
+
         raise
 
     finally:
-        cur.close()
-        conn.close()
+
+        for cur in cursors.values():
+            cur.close()
+
+        for conn in connections.values():
+            conn.close()
 
     print()
     print("=" * 60)
@@ -359,6 +542,7 @@ def main(model_name):
     print(f"Model     : {model_name}")
     print(f"Local path: {local_path}")
     print(f"Dimension : {dimension}")
+    print("Databases : LOCAL + PRODUCTION")
     print("=" * 60)
 
 
@@ -369,7 +553,10 @@ def main(model_name):
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(
-        description="Generate chapter embeddings using local models"
+        description=(
+            "Generate chapter embeddings using a local model "
+            "and store them in both local and production DBs."
+        )
     )
 
     parser.add_argument(
