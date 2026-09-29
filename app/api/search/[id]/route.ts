@@ -199,7 +199,7 @@ export async function GET(
       [queueId],
     );
 
-    const results = resultsQuery.rows.map((row) => ({
+    const results = resultsQuery.rows.map((row: any) => ({
       chapterId: Number(row.chapter_id),
       question: row.question,
       youtubeId: row.youtube_id,

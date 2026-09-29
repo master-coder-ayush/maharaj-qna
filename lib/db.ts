@@ -1,5 +1,7 @@
-const { Pool } = require('pg');
-require ('dotenv').config();
+import { Pool } from 'pg';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const connectionPool = new Pool({
   connectionString: process.env.POSTGRES_URL,
@@ -10,4 +12,4 @@ const connectionPool = new Pool({
   port: 5432,
 });
 
-module.exports = connectionPool;
+export default connectionPool;
