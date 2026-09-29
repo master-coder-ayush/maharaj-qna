@@ -21,7 +21,7 @@ async function checkRateLimit(
   ip: string,
   keyPrefix: string,
   rateLimit: number,
-  windowSeconds: number
+  windowSeconds: number,
 ) {
   const result = await pool.query(
     `
@@ -45,23 +45,19 @@ async function checkRateLimit(
       END
     RETURNING request_count, window_start
     `,
-    [`${keyPrefix}:${ip}`, windowSeconds]
+    [`${keyPrefix}:${ip}`, windowSeconds],
   );
 
-  const {
-    request_count: requestCount,
-    window_start: windowStart,
-  } = result.rows[0];
+  const { request_count: requestCount, window_start: windowStart } =
+    result.rows[0];
 
   if (requestCount > rateLimit) {
     const retryAfter = Math.max(
       1,
       Math.ceil(
-        (new Date(windowStart).getTime() +
-          windowSeconds * 1000 -
-          Date.now()) /
-          1000
-      )
+        (new Date(windowStart).getTime() + windowSeconds * 1000 - Date.now()) /
+          1000,
+      ),
     );
 
     return {
@@ -86,7 +82,7 @@ export async function GET(request: NextRequest) {
       ip,
       "whatsapp-count",
       GET_RATE_LIMIT,
-      GET_WINDOW_SECONDS
+      GET_WINDOW_SECONDS,
     );
 
     if (!rateLimit.allowed) {
@@ -100,7 +96,7 @@ export async function GET(request: NextRequest) {
           headers: {
             "Retry-After": String(rateLimit.retryAfter),
           },
-        }
+        },
       );
     }
 
@@ -121,7 +117,7 @@ export async function GET(request: NextRequest) {
         success: false,
         message: "Failed to fetch community count",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -136,7 +132,7 @@ export async function POST(request: NextRequest) {
       ip,
       "whatsapp-register",
       POST_RATE_LIMIT,
-      POST_WINDOW_SECONDS
+      POST_WINDOW_SECONDS,
     );
 
     if (!rateLimit.allowed) {
@@ -150,7 +146,7 @@ export async function POST(request: NextRequest) {
           headers: {
             "Retry-After": String(rateLimit.retryAfter),
           },
-        }
+        },
       );
     }
 
@@ -165,7 +161,7 @@ export async function POST(request: NextRequest) {
           success: false,
           message: "Country code and phone number are required",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -176,7 +172,7 @@ export async function POST(request: NextRequest) {
           success: false,
           message: "Invalid country code",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -186,7 +182,7 @@ export async function POST(request: NextRequest) {
           success: false,
           message: "Invalid phone number",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -200,7 +196,7 @@ export async function POST(request: NextRequest) {
       DO NOTHING
       RETURNING id
       `,
-      [countryCode, phoneNumber]
+      [countryCode, phoneNumber],
     );
 
     // Number already exists
@@ -236,7 +232,7 @@ export async function POST(request: NextRequest) {
         success: false,
         message: "Failed to save WhatsApp number",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

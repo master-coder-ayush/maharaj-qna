@@ -161,9 +161,7 @@ export default function RadhaJapPage() {
             aria-label="Count Radha Naam Jap"
           >
             <div className="flex h-full flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-10">
-              <div className="mb-4 text-6xl sm:text-8xl font-bold">
-                राधा
-              </div>
+              <div className="mb-4 text-6xl sm:text-8xl font-bold">राधा</div>
 
               <div className="text-4xl sm:text-5xl font-bold">
                 {sessionCount.toLocaleString("en-IN")}
@@ -252,8 +250,8 @@ export default function RadhaJapPage() {
           </div>
 
           <p className="mt-5 text-xs sm:text-sm leading-6 text-center text-gray-500">
-            Your local count is sent to the server in small batches every
-            30 seconds. This helps keep the counter simple and lightweight.
+            Your local count is sent to the server in small batches every 30
+            seconds. This helps keep the counter simple and lightweight.
           </p>
         </section>
 

@@ -23,7 +23,7 @@ async function checkRateLimit(
   ip: string,
   keyPrefix: string,
   rateLimit: number,
-  windowSeconds: number
+  windowSeconds: number,
 ) {
   const rateLimitResult = await pool.query(
     `
@@ -47,23 +47,19 @@ async function checkRateLimit(
       END
     RETURNING request_count, window_start
     `,
-    [`${keyPrefix}:${ip}`, windowSeconds]
+    [`${keyPrefix}:${ip}`, windowSeconds],
   );
 
-  const {
-    request_count: requestCount,
-    window_start: windowStart,
-  } = rateLimitResult.rows[0];
+  const { request_count: requestCount, window_start: windowStart } =
+    rateLimitResult.rows[0];
 
   if (requestCount > rateLimit) {
     const retryAfter = Math.max(
       1,
       Math.ceil(
-        (new Date(windowStart).getTime() +
-          windowSeconds * 1000 -
-          Date.now()) /
-          1000
-      )
+        (new Date(windowStart).getTime() + windowSeconds * 1000 - Date.now()) /
+          1000,
+      ),
     );
 
     return {
@@ -86,7 +82,7 @@ export async function GET(request: NextRequest) {
       ip,
       "radha-jap-get",
       GET_RATE_LIMIT,
-      GET_WINDOW_SECONDS
+      GET_WINDOW_SECONDS,
     );
 
     if (!rateLimit.allowed) {
@@ -100,7 +96,7 @@ export async function GET(request: NextRequest) {
           headers: {
             "Retry-After": String(rateLimit.retryAfter),
           },
-        }
+        },
       );
     }
 
@@ -109,7 +105,7 @@ export async function GET(request: NextRequest) {
       SELECT total_count
       FROM radha_jap_stats
       WHERE id = 1
-      `
+      `,
     );
 
     const totalCount = Number(result.rows[0]?.total_count || 0);
@@ -126,7 +122,7 @@ export async function GET(request: NextRequest) {
         success: false,
         error: "Unable to fetch Radha Naam Jap count.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -141,7 +137,7 @@ export async function POST(request: NextRequest) {
       ip,
       "radha-jap-post",
       POST_RATE_LIMIT,
-      POST_WINDOW_SECONDS
+      POST_WINDOW_SECONDS,
     );
 
     if (!rateLimit.allowed) {
@@ -155,7 +151,7 @@ export async function POST(request: NextRequest) {
           headers: {
             "Retry-After": String(rateLimit.retryAfter),
           },
-        }
+        },
       );
     }
 
@@ -171,7 +167,7 @@ export async function POST(request: NextRequest) {
           success: false,
           error: "batchId is required.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -185,7 +181,7 @@ export async function POST(request: NextRequest) {
           success: false,
           error: "Invalid batchId.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -196,7 +192,7 @@ export async function POST(request: NextRequest) {
           success: false,
           error: "Count must be a positive integer.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -207,7 +203,7 @@ export async function POST(request: NextRequest) {
           success: false,
           error: `Maximum ${MAX_BATCH_COUNT} Radha Naam Jap can be submitted in one batch.`,
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -228,7 +224,7 @@ export async function POST(request: NextRequest) {
       ON CONFLICT (batch_id) DO NOTHING
       RETURNING id
       `,
-      [batchId, count]
+      [batchId, count],
     );
 
     let addedCount = 0;
@@ -243,7 +239,7 @@ export async function POST(request: NextRequest) {
           updated_at = NOW()
         WHERE id = 1
         `,
-        [count]
+        [count],
       );
 
       addedCount = count;
@@ -254,7 +250,7 @@ export async function POST(request: NextRequest) {
       SELECT total_count
       FROM radha_jap_stats
       WHERE id = 1
-      `
+      `,
     );
 
     await client.query("COMMIT");
@@ -274,7 +270,7 @@ export async function POST(request: NextRequest) {
         success: false,
         error: "Unable to save Radha Naam Jap count.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   } finally {
     client.release();

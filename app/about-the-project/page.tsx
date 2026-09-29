@@ -25,8 +25,8 @@ export default function AboutTheProject() {
           </p>
 
           <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed max-w-2xl mx-auto">
-            It does not generate spiritual answers using an AI chatbot.
-            Instead, it searches existing questions and connects them with the
+            It does not generate spiritual answers using an AI chatbot. Instead,
+            it searches existing questions and connects them with the
             corresponding YouTube videos and timestamps.
           </p>
         </section>
@@ -339,10 +339,7 @@ export default function AboutTheProject() {
                 "Similar Questions",
                 "Video + Timestamp Results",
               ].map((item, index, items) => (
-                <div
-                  key={item}
-                  className="flex flex-col items-center w-full"
-                >
+                <div key={item} className="flex flex-col items-center w-full">
                   <div
                     className={`w-full max-w-sm px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl text-center text-xs sm:text-sm font-medium break-words ${
                       index === 0 || index === items.length - 1
@@ -379,9 +376,9 @@ export default function AboutTheProject() {
             </p>
 
             <p className="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed max-w-2xl mx-auto">
-              The website does not try to create new spiritual answers.
-              Instead, it uses semantic search to help people discover
-              relevant moments from the original videos.
+              The website does not try to create new spiritual answers. Instead,
+              it uses semantic search to help people discover relevant moments
+              from the original videos.
             </p>
 
             <div className="mt-5 sm:mt-6 text-orange-700 font-semibold">

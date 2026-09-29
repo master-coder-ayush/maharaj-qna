@@ -51,9 +51,7 @@ export default function Home() {
     if (!cleanQuery || loading) return;
 
     if (cleanQuery.length > MAX_QUERY_LENGTH) {
-      setError(
-        `Query cannot be longer than ${MAX_QUERY_LENGTH} characters.`,
-      );
+      setError(`Query cannot be longer than ${MAX_QUERY_LENGTH} characters.`);
 
       setTimeout(() => {
         errorRef.current?.scrollIntoView({
@@ -99,9 +97,7 @@ export default function Home() {
         const resultData = await resultResponse.json();
 
         if (!resultResponse.ok) {
-          throw new Error(
-            resultData.error || "Failed to check search status",
-          );
+          throw new Error(resultData.error || "Failed to check search status");
         }
 
         if (resultData.status === "pending") {
@@ -133,17 +129,13 @@ export default function Home() {
         }
 
         if (resultData.status === "failed") {
-          throw new Error(
-            resultData.error || "Search processing failed",
-          );
+          throw new Error(resultData.error || "Search processing failed");
         }
 
         throw new Error("Unknown queue status");
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Something went wrong",
-      );
+      setError(err instanceof Error ? err.message : "Something went wrong");
 
       setTimeout(() => {
         errorRef.current?.scrollIntoView({
@@ -205,9 +197,9 @@ export default function Home() {
             {/* Description */}
             <p className="mb-3 max-w-2xl text-sm sm:text-[15px] leading-7 text-gray-600">
               Ask your spiritual or life questions in Hindi, English, or
-              Hinglish. We search through Ekantik Vartalap to find the
-              relevant moments where Pujya Maharaj Ji answered questions
-              related to yours.
+              Hinglish. We search through Ekantik Vartalap to find the relevant
+              moments where Pujya Maharaj Ji answered questions related to
+              yours.
             </p>
 
             <p className="mb-5 sm:mb-7 max-w-2xl text-xs sm:text-sm leading-6 text-gray-700 font-medium">
@@ -407,8 +399,8 @@ export default function Home() {
             </h2>
 
             <p className="mt-1 text-sm sm:text-[15px] leading-6 text-gray-600">
-              A volunteer service using technology to bring spiritual
-              teachings into everyday life.
+              A volunteer service using technology to bring spiritual teachings
+              into everyday life.
             </p>
           </div>
 
@@ -420,12 +412,12 @@ export default function Home() {
               </h3>
 
               <p className="text-sm sm:text-[15px] leading-7 text-gray-600">
-                This is for devotees, students, families, and anyone looking
-                for guidance on life&apos;s questions - whether it is about
-                relationships, anger, attachment, career, or spiritual
-                practice. Instead of searching through hundreds of hours of
-                videos, you can simply ask your question and find relevant
-                moments from Maharaj Ji&apos;s Ekantik Vartalap.
+                This is for devotees, students, families, and anyone looking for
+                guidance on life&apos;s questions - whether it is about
+                relationships, anger, attachment, career, or spiritual practice.
+                Instead of searching through hundreds of hours of videos, you
+                can simply ask your question and find relevant moments from
+                Maharaj Ji&apos;s Ekantik Vartalap.
               </p>
             </div>
 
@@ -438,9 +430,9 @@ export default function Home() {
               <p className="text-sm sm:text-[15px] leading-7 text-gray-600">
                 You can ask your question in Hindi, English, or Hinglish. Our
                 AI-powered search understands the meaning of your question and
-                finds the most relevant moments from Maharaj Ji&apos;s
-                original videos. You get the video along with the exact
-                timestamp where Maharaj Ji talks about your question.
+                finds the most relevant moments from Maharaj Ji&apos;s original
+                videos. You get the video along with the exact timestamp where
+                Maharaj Ji talks about your question.
               </p>
             </div>
 
@@ -452,10 +444,10 @@ export default function Home() {
 
               <p className="text-sm sm:text-[15px] leading-7 text-gray-600">
                 We do not generate AI answers. We help you find Maharaj
-                Ji&apos;s original words from his Ekantik Vartalap. There are
-                no ads or distracting content. You can find relevant
-                teachings, open the exact moment in the video, and share it
-                with someone who may find it helpful.
+                Ji&apos;s original words from his Ekantik Vartalap. There are no
+                ads or distracting content. You can find relevant teachings,
+                open the exact moment in the video, and share it with someone
+                who may find it helpful.
               </p>
             </div>
 

@@ -45,13 +45,11 @@ export async function GET(request: NextRequest) {
         END
       RETURNING request_count, window_start
       `,
-      [`visitor-count:${ip}`]
+      [`visitor-count:${ip}`],
     );
 
-    const {
-      request_count: requestCount,
-      window_start: windowStart,
-    } = rateLimitResult.rows[0];
+    const { request_count: requestCount, window_start: windowStart } =
+      rateLimitResult.rows[0];
 
     if (requestCount > RATE_LIMIT) {
       const retryAfter = Math.max(
@@ -60,8 +58,8 @@ export async function GET(request: NextRequest) {
           (new Date(windowStart).getTime() +
             WINDOW_SECONDS * 1000 -
             Date.now()) /
-            1000
-        )
+            1000,
+        ),
       );
 
       return NextResponse.json(
@@ -74,7 +72,7 @@ export async function GET(request: NextRequest) {
           headers: {
             "Retry-After": String(retryAfter),
           },
-        }
+        },
       );
     }
 
@@ -98,7 +96,7 @@ export async function GET(request: NextRequest) {
         total: 0,
         error: "Failed to fetch visitor count",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

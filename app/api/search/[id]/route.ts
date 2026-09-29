@@ -37,23 +37,19 @@ async function checkRateLimit(ip: string) {
       END
     RETURNING request_count, window_start
     `,
-    [`search-status:${ip}`]
+    [`search-status:${ip}`],
   );
 
-  const {
-    request_count: requestCount,
-    window_start: windowStart,
-  } = result.rows[0];
+  const { request_count: requestCount, window_start: windowStart } =
+    result.rows[0];
 
   if (requestCount > RATE_LIMIT) {
     const retryAfter = Math.max(
       1,
       Math.ceil(
-        (new Date(windowStart).getTime() +
-          WINDOW_SECONDS * 1000 -
-          Date.now()) /
-          1000
-      )
+        (new Date(windowStart).getTime() + WINDOW_SECONDS * 1000 - Date.now()) /
+          1000,
+      ),
     );
 
     return {
@@ -75,7 +71,7 @@ function secondsToTimestamp(totalSeconds: number): string {
 
   if (hours > 0) {
     return `${hours}:${String(minutes).padStart(2, "0")}:${String(
-      seconds
+      seconds,
     ).padStart(2, "0")}`;
   }
 
@@ -84,7 +80,7 @@ function secondsToTimestamp(totalSeconds: number): string {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   try {
     // ---------------------------------------------------------
@@ -105,7 +101,7 @@ export async function GET(
           headers: {
             "Retry-After": String(rateLimit.retryAfter),
           },
-        }
+        },
       );
     }
 
@@ -124,7 +120,7 @@ export async function GET(
         },
         {
           status: 400,
-        }
+        },
       );
     }
 
@@ -141,7 +137,7 @@ export async function GET(
       FROM query_queue
       WHERE id = $1
       `,
-      [queueId]
+      [queueId],
     );
 
     if (queueResult.rows.length === 0) {
@@ -151,7 +147,7 @@ export async function GET(
         },
         {
           status: 404,
-        }
+        },
       );
     }
 
@@ -161,10 +157,7 @@ export async function GET(
     // 4. Still waiting / processing
     // ---------------------------------------------------------
 
-    if (
-      queue.status === "pending" ||
-      queue.status === "processing"
-    ) {
+    if (queue.status === "pending" || queue.status === "processing") {
       return NextResponse.json({
         id: Number(queue.id),
         status: queue.status,
@@ -203,7 +196,7 @@ export async function GET(
       WHERE queue_id = $1
       ORDER BY similarity DESC
       `,
-      [queueId]
+      [queueId],
     );
 
     const results = resultsQuery.rows.map((row) => ({
@@ -228,14 +221,11 @@ export async function GET(
 
     return NextResponse.json(
       {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Internal server error",
+        error: error instanceof Error ? error.message : "Internal server error",
       },
       {
         status: 500,
-      }
+      },
     );
   }
 }

@@ -45,13 +45,11 @@ export async function POST(request: NextRequest) {
         END
       RETURNING request_count, window_start
       `,
-      [`contact:${ip}`]
+      [`contact:${ip}`],
     );
 
-    const {
-      request_count: requestCount,
-      window_start: windowStart,
-    } = rateLimitResult.rows[0];
+    const { request_count: requestCount, window_start: windowStart } =
+      rateLimitResult.rows[0];
 
     if (requestCount > RATE_LIMIT) {
       const retryAfter = Math.max(
@@ -60,21 +58,20 @@ export async function POST(request: NextRequest) {
           (new Date(windowStart).getTime() +
             WINDOW_SECONDS * 1000 -
             Date.now()) /
-            1000
-        )
+            1000,
+        ),
       );
 
       return NextResponse.json(
         {
-          error:
-            "Too many submissions. Please try again later.",
+          error: "Too many submissions. Please try again later.",
         },
         {
           status: 429,
           headers: {
             "Retry-After": String(retryAfter),
           },
-        }
+        },
       );
     }
 
@@ -97,7 +94,7 @@ export async function POST(request: NextRequest) {
         {
           error: "Name, phone number and query are required.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -106,7 +103,7 @@ export async function POST(request: NextRequest) {
         {
           error: "Name is too long.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -115,7 +112,7 @@ export async function POST(request: NextRequest) {
         {
           error: "Phone number is too long.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -124,7 +121,7 @@ export async function POST(request: NextRequest) {
         {
           error: "Query is too long.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -140,7 +137,7 @@ export async function POST(request: NextRequest) {
         ($1, $2, $3)
       RETURNING id, created_at
       `,
-      [name, phone, query]
+      [name, phone, query],
     );
 
     return NextResponse.json(
@@ -149,7 +146,7 @@ export async function POST(request: NextRequest) {
         message: "Your message has been received.",
         id: result.rows[0].id,
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error) {
     console.error("Contact form error:", error);
@@ -158,7 +155,7 @@ export async function POST(request: NextRequest) {
       {
         error: "Something went wrong. Please try again later.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

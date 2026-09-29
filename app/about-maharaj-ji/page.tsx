@@ -13,9 +13,7 @@ export default function AboutMaharajJi() {
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 mb-2 sm:mb-3 leading-tight">
-              <span className="text-orange-600">
-                श्री प्रेमानंद जी महाराज
-              </span>
+              <span className="text-orange-600">श्री प्रेमानंद जी महाराज</span>
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl font-semibold text-gray-800 mb-2 sm:mb-3">
@@ -217,9 +215,7 @@ export default function AboutMaharajJi() {
             </p>
 
             <p>
-              <span className="font-medium text-gray-800">
-                प्रारंभिक जीवन:
-              </span>{" "}
+              <span className="font-medium text-gray-800">प्रारंभिक जीवन:</span>{" "}
               उनका बचपन से ही आध्यात्मिक विषयों की ओर गहरा झुकाव था। लगभग 13
               वर्ष की आयु में उन्होंने आध्यात्मिक सत्य की खोज में घर छोड़ दिया
               और साधना का जीवन अपनाया।
@@ -323,9 +319,9 @@ export default function AboutMaharajJi() {
 
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-3 sm:mt-4">
               Shri Hit Radha Keli Kunj in Vrindavan is associated with Maharaj
-              Ji's spiritual activities. His question-and-answer sessions,
-              known as Ekantik Vartalaap, cover everyday concerns as well as
-              deeper questions about devotion and spiritual life.
+              Ji's spiritual activities. His question-and-answer sessions, known
+              as Ekantik Vartalaap, cover everyday concerns as well as deeper
+              questions about devotion and spiritual life.
             </p>
 
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mt-3 sm:mt-4">

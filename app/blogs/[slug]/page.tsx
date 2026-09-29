@@ -178,9 +178,7 @@ function renderList(items: any[]) {
               key={index}
               className="text-sm sm:text-[15px] text-gray-600 leading-7"
             >
-              <span className="font-semibold text-gray-800">
-                {item.title}
-              </span>
+              <span className="font-semibold text-gray-800">{item.title}</span>
 
               <span> — {item.description}</span>
             </li>

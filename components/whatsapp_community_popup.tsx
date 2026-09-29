@@ -44,10 +44,7 @@ export default function WhatsAppCommunityPopup({
           setTotalUsers(data.total);
         }
       } catch (error) {
-        console.error(
-          "Failed to fetch WhatsApp community count:",
-          error
-        );
+        console.error("Failed to fetch WhatsApp community count:", error);
       }
     };
 
@@ -135,10 +132,8 @@ export default function WhatsAppCommunityPopup({
                 {totalUsers !== null && (
                   <p className="text-xs sm:text-sm font-medium text-orange-700">
                     {totalUsers}{" "}
-                    {totalUsers === 1
-                      ? "person has"
-                      : "people have"}{" "}
-                    joined the list
+                    {totalUsers === 1 ? "person has" : "people have"} joined the
+                    list
                   </p>
                 )}
               </div>
@@ -146,18 +141,18 @@ export default function WhatsAppCommunityPopup({
               {/* Information */}
               <div className="rounded-xl bg-orange-50 p-3 sm:p-4">
                 <p className="text-xs sm:text-sm leading-5 sm:leading-6 text-gray-700">
-                  We are planning to create a WhatsApp community for
-                  people interested in Ekantik Vartalap.
+                  We are planning to create a WhatsApp community for people
+                  interested in Ekantik Vartalap.
                 </p>
 
                 <p className="mt-2 text-xs sm:text-sm leading-5 sm:leading-6 text-gray-700">
-                  The community will be created once enough people share
-                  their phone numbers.
+                  The community will be created once enough people share their
+                  phone numbers.
                 </p>
 
                 <p className="mt-3 text-xs sm:text-sm leading-5 sm:leading-6 text-gray-700">
-                  हम एक WhatsApp Community बनाने की योजना बना रहे हैं।
-                  पर्याप्त लोगों के नंबर मिलने के बाद Community बनाई जाएगी।
+                  हम एक WhatsApp Community बनाने की योजना बना रहे हैं। पर्याप्त
+                  लोगों के नंबर मिलने के बाद Community बनाई जाएगी।
                 </p>
               </div>
 
@@ -204,8 +199,8 @@ export default function WhatsAppCommunityPopup({
                 </div>
 
                 <p className="mt-2 text-[11px] sm:text-xs leading-4 sm:leading-5 text-gray-500">
-                  आपका नंबर केवल WhatsApp Community से जुड़ी जानकारी
-                  के लिए लिया जाएगा।
+                  आपका नंबर केवल WhatsApp Community से जुड़ी जानकारी के लिए लिया
+                  जाएगा।
                 </p>
 
                 {error && (
@@ -240,16 +235,13 @@ export default function WhatsAppCommunityPopup({
               </p>
 
               <p className="mt-3 text-xs sm:text-sm leading-5 sm:leading-6 text-gray-600">
-                आपका नंबर सूची में जोड़ दिया गया है। Community बनने के
-                बाद आपको इसकी जानकारी दी जाएगी।
+                आपका नंबर सूची में जोड़ दिया गया है। Community बनने के बाद आपको
+                इसकी जानकारी दी जाएगी।
               </p>
 
               {totalUsers !== null && (
                 <p className="mt-4 text-xs sm:text-sm font-medium text-orange-700">
-                  {totalUsers}{" "}
-                  {totalUsers === 1
-                    ? "person has"
-                    : "people have"}{" "}
+                  {totalUsers} {totalUsers === 1 ? "person has" : "people have"}{" "}
                   joined so far.
                 </p>
               )}

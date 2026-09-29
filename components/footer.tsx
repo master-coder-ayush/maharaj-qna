@@ -89,12 +89,12 @@ export default function Footer() {
           </p>
 
           <p className="leading-relaxed">
-            Note: This is an independent devotee initiative and not the
-            official website of Shri Hit Premanand Govind Sharan Ji Maharaj.
-            All discourses, audio transcripts, and spiritual teachings belong
-            solely to the revered Rasik Sant and Shri Hit Radha Keli Kunj,
-            Vrindavan Dham. Created solely for selfless contemplation,
-            research, and non-commercial divine seva.
+            Note: This is an independent devotee initiative and not the official
+            website of Shri Hit Premanand Govind Sharan Ji Maharaj. All
+            discourses, audio transcripts, and spiritual teachings belong solely
+            to the revered Rasik Sant and Shri Hit Radha Keli Kunj, Vrindavan
+            Dham. Created solely for selfless contemplation, research, and
+            non-commercial divine seva.
           </p>
         </div>
 

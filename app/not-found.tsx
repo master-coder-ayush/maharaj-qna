@@ -22,16 +22,16 @@ export default function NotFound() {
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-gray-700">
-            Ask your spiritual or life questions in Hindi, English, or
-            Hinglish. Our tool searches through Ekantik Vartalap and finds
-            relevant moments where Pujya Maharaj Ji has answered questions
-            similar to yours.
+            Ask your spiritual or life questions in Hindi, English, or Hinglish.
+            Our tool searches through Ekantik Vartalap and finds relevant
+            moments where Pujya Maharaj Ji has answered questions similar to
+            yours.
           </p>
 
           <p className="mt-2.5 text-sm leading-6 text-gray-700">
-            We do not generate AI answers. We only help you find the true
-            words of Maharaj Ji from the original videos, along with the
-            relevant video moment and timestamp.
+            We do not generate AI answers. We only help you find the true words
+            of Maharaj Ji from the original videos, along with the relevant
+            video moment and timestamp.
           </p>
 
           <p className="mt-2.5 text-sm font-medium leading-6 text-gray-800">

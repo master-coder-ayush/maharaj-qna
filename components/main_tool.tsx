@@ -29,15 +29,14 @@ export default function MainTool() {
           </p>
 
           <p className="text-xs sm:text-sm text-gray-600 mt-3 sm:mt-4 max-w-2xl mx-auto leading-relaxed">
-            Ask a question in Hindi, English, or Hinglish and discover
-            relevant questions and moments from Maharaj Ji&apos;s original
-            Ekantik Vartalap videos.
+            Ask a question in Hindi, English, or Hinglish and discover relevant
+            questions and moments from Maharaj Ji&apos;s original Ekantik
+            Vartalap videos.
           </p>
 
           <p className="text-xs text-gray-600 mt-2 max-w-2xl mx-auto leading-relaxed">
-            हिंदी, अंग्रेज़ी या हिंग्लिश में अपना प्रश्न लिखें और महाराज जी
-            के मूल एकान्तिक वार्तालाप वीडियो में संबंधित प्रश्न और प्रसंग
-            खोजें।
+            हिंदी, अंग्रेज़ी या हिंग्लिश में अपना प्रश्न लिखें और महाराज जी के
+            मूल एकान्तिक वार्तालाप वीडियो में संबंधित प्रश्न और प्रसंग खोजें।
           </p>
 
           <Link

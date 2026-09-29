@@ -26,11 +26,11 @@ export default function ShareButtons() {
   };
 
   const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-    `${shareText}${shareUrl}`
+    `${shareText}${shareUrl}`,
   )}`;
 
   const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-    shareUrl
+    shareUrl,
   )}`;
 
   return (
