@@ -127,32 +127,110 @@ def register_model(cur, model_name, local_path, dimension):
 
 
 # ============================================================
-# Check Existing Embedding
+# NEW OPTIMIZATION
+# Find Missing Embeddings
 # ============================================================
 
-def embedding_exists(
-    cur,
-    chapter_id,
-    model_name,
-    strategy
-):
+def get_missing_embeddings(cur, model_name):
+    """
+    Find chapters that are missing at least one of the two
+    required embedding strategies for the given model.
+
+    IMPORTANT:
+    This function runs ONLY ONE SQL query for the database.
+
+    It checks:
+
+        1. question_only
+        2. question_and_answer
+
+    Instead of running embedding_exists() separately for
+    every chapter and every strategy, PostgreSQL determines
+    the existing state in one query.
+
+    The returned dictionary looks like:
+
+        {
+            101: {
+                "question_only": True,
+                "question_and_answer": False
+            },
+            205: {
+                "question_only": False,
+                "question_and_answer": False
+            }
+        }
+
+    True  = embedding already exists
+    False = embedding is missing
+
+    Only chapters where at least one embedding is missing
+    are returned.
+    """
+
     cur.execute(
         """
-        SELECT 1
-        FROM chapter_embeddings
-        WHERE chapter_id = %s
-          AND model_id = %s
-          AND strategy = %s
-        LIMIT 1;
+        SELECT
+            c.id,
+
+            -- Check whether question_only already exists
+            EXISTS (
+                SELECT 1
+                FROM chapter_embeddings ce
+                WHERE ce.chapter_id = c.id
+                  AND ce.model_id = %s
+                  AND ce.strategy = 'question_only'
+            ) AS has_question_only,
+
+            -- Check whether question_and_answer already exists
+            EXISTS (
+                SELECT 1
+                FROM chapter_embeddings ce
+                WHERE ce.chapter_id = c.id
+                  AND ce.model_id = %s
+                  AND ce.strategy = 'question_and_answer'
+            ) AS has_question_and_answer
+
+        FROM chapters c
+
+        -- Only return chapters where question_only is missing
+        -- OR question_and_answer is missing.
+        WHERE
+            NOT EXISTS (
+                SELECT 1
+                FROM chapter_embeddings ce
+                WHERE ce.chapter_id = c.id
+                  AND ce.model_id = %s
+                  AND ce.strategy = 'question_only'
+            )
+
+            OR
+
+            NOT EXISTS (
+                SELECT 1
+                FROM chapter_embeddings ce
+                WHERE ce.chapter_id = c.id
+                  AND ce.model_id = %s
+                  AND ce.strategy = 'question_and_answer'
+            )
+
+        ORDER BY c.id;
         """,
         (
-            chapter_id,
             model_name,
-            strategy
+            model_name,
+            model_name,
+            model_name,
         )
     )
 
-    return cur.fetchone() is not None
+    return {
+        row[0]: {
+            "question_only": row[1],
+            "question_and_answer": row[2],
+        }
+        for row in cur.fetchall()
+    }
 
 
 # ============================================================
@@ -280,10 +358,104 @@ def main(model_name):
 
             connections[database_name].commit()
 
+        # ====================================================
+        # NEW OPTIMIZATION
+        # Find missing embeddings using ONE query per DB
+        # ====================================================
+
+        print()
+        print("-" * 60)
+        print("Checking existing embeddings...")
+        print("-" * 60)
+
+        # One SQL query against LOCAL.
+        #
+        # This tells us which chapters are missing either:
+        #
+        #   - question_only
+        #   - question_and_answer
+        #
+        # for the selected model.
+        local_missing = get_missing_embeddings(
+            cursors["LOCAL"],
+            model_name
+        )
+
+        # One SQL query against PRODUCTION.
+        #
+        # Same check, but against the production database.
+        #
+        # LOCAL and PRODUCTION are separate PostgreSQL
+        # connections, so this must be a separate query.
+        production_missing = get_missing_embeddings(
+            cursors["PRODUCTION"],
+            model_name
+        )
+
+        print(
+            f"[LOCAL] "
+            f"Chapters requiring embeddings: "
+            f"{len(local_missing)}"
+        )
+
+        print(
+            f"[PRODUCTION] "
+            f"Chapters requiring embeddings: "
+            f"{len(production_missing)}"
+        )
+
+        # ----------------------------------------------------
+        # NEW OPTIMIZATION
+        # Combine the chapter IDs from both databases.
+        #
+        # A chapter needs processing if it is missing an
+        # embedding in EITHER database.
+        # ----------------------------------------------------
+
+        missing_chapter_ids = (
+            set(local_missing.keys())
+            | set(production_missing.keys())
+        )
+
+        print(
+            f"Total unique chapters requiring processing: "
+            f"{len(missing_chapter_ids)}"
+        )
+
+        # ----------------------------------------------------
+        # NEW OPTIMIZATION
+        # If there is nothing missing, don't fetch chapters
+        # or load/process anything else.
+        # ----------------------------------------------------
+
+        if not missing_chapter_ids:
+
+            print()
+            print(
+                "All embeddings already exist "
+                "in LOCAL + PRODUCTION."
+            )
+
+            return
+
         # ----------------------------------------------------
         # Fetch chapters from LOCAL
         #
-        # Local is used as the source for chapters.
+        # IMPORTANT:
+        # We now fetch ONLY chapters whose embeddings are
+        # missing in at least one database.
+        #
+        # Previously:
+        #
+        #     SELECT ... FROM chapters ORDER BY id
+        #
+        # fetched every chapter.
+        #
+        # Now:
+        #
+        #     WHERE id = ANY(%s)
+        #
+        # fetches only the required chapters.
         # ----------------------------------------------------
 
         local_cur = cursors["LOCAL"]
@@ -295,16 +467,19 @@ def main(model_name):
                 question_title,
                 answer_transcript
             FROM chapters
+            WHERE id = ANY(%s)
             ORDER BY id;
-            """
+            """,
+            (list(missing_chapter_ids),)
         )
 
         chapters = local_cur.fetchall()
 
+        print()
         print(
-            f"Found {len(chapters)} chapters in LOCAL database"
+            f"Found {len(chapters)} chapters requiring "
+            f"embedding processing."
         )
-
         print()
 
         # ----------------------------------------------------
@@ -327,26 +502,55 @@ def main(model_name):
             )
 
             # =================================================
+            # NEW OPTIMIZATION
+            #
+            # We no longer call embedding_exists() here.
+            #
+            # The database state was already retrieved using
+            # ONE query per database before this loop.
+            #
+            # If a chapter does not appear in local_missing,
+            # it means both required embeddings exist in LOCAL.
+            # Same logic applies to PRODUCTION.
+            # =================================================
+
+            local_state = local_missing.get(
+                chapter_id,
+                {
+                    "question_only": True,
+                    "question_and_answer": True,
+                }
+            )
+
+            production_state = production_missing.get(
+                chapter_id,
+                {
+                    "question_only": True,
+                    "question_and_answer": True,
+                }
+            )
+
+            # =================================================
             # QUESTION ONLY
             # =================================================
 
-            existing_local = embedding_exists(
-                cursors["LOCAL"],
-                chapter_id,
-                model_name,
-                "question_only"
+            existing_local = local_state["question_only"]
+
+            existing_production = (
+                production_state["question_only"]
             )
 
-            existing_production = embedding_exists(
-                cursors["PRODUCTION"],
-                chapter_id,
-                model_name,
-                "question_only"
-            )
+            # -------------------------------------------------
+            # Generate question_only embedding ONLY if at
+            # least one database is missing it.
+            # -------------------------------------------------
 
             if not existing_local or not existing_production:
 
-                # Generate ONLY ONCE
+                # Generate ONLY ONCE.
+                #
+                # The exact same vector is then used for both
+                # LOCAL and PRODUCTION if both need it.
                 vec_question = encode_text(
                     model,
                     title,
@@ -361,7 +565,10 @@ def main(model_name):
                         f"got {len(vec_question)}"
                     )
 
+                # ------------------------------------------------
                 # Insert into LOCAL if missing
+                # ------------------------------------------------
+
                 if not existing_local:
 
                     insert_embedding(
@@ -377,11 +584,15 @@ def main(model_name):
                     )
 
                 else:
+
                     print(
                         "  -> question_only already exists LOCAL"
                     )
 
-                # Insert SAME VECTOR into PRODUCTION
+                # ------------------------------------------------
+                # Insert SAME VECTOR into PRODUCTION if missing
+                # ------------------------------------------------
+
                 if not existing_production:
 
                     insert_embedding(
@@ -397,8 +608,10 @@ def main(model_name):
                     )
 
                 else:
+
                     print(
-                        "  -> question_only already exists PRODUCTION"
+                        "  -> question_only already exists "
+                        "PRODUCTION"
                     )
 
             else:
@@ -412,19 +625,17 @@ def main(model_name):
             # QUESTION + ANSWER
             # =================================================
 
-            existing_local = embedding_exists(
-                cursors["LOCAL"],
-                chapter_id,
-                model_name,
-                "question_and_answer"
+            existing_local = (
+                local_state["question_and_answer"]
             )
 
-            existing_production = embedding_exists(
-                cursors["PRODUCTION"],
-                chapter_id,
-                model_name,
-                "question_and_answer"
+            existing_production = (
+                production_state["question_and_answer"]
             )
+
+            # -------------------------------------------------
+            # Generate question_and_answer only when needed.
+            # -------------------------------------------------
 
             if not existing_local or not existing_production:
 
@@ -433,7 +644,10 @@ def main(model_name):
                     f"Answer: {transcript[:2000]}"
                 )
 
-                # Generate ONLY ONCE
+                # Generate ONLY ONCE.
+                #
+                # Again, the same vector is reused for both
+                # databases.
                 vec_qa = encode_text(
                     model,
                     text_qa,
@@ -448,7 +662,10 @@ def main(model_name):
                         f"got {len(vec_qa)}"
                     )
 
-                # LOCAL
+                # ------------------------------------------------
+                # Insert into LOCAL
+                # ------------------------------------------------
+
                 if not existing_local:
 
                     insert_embedding(
@@ -471,7 +688,10 @@ def main(model_name):
                         "already exists LOCAL"
                     )
 
-                # PRODUCTION
+                # ------------------------------------------------
+                # Insert into PRODUCTION
+                # ------------------------------------------------
+
                 if not existing_production:
 
                     insert_embedding(
