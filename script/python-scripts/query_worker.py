@@ -17,19 +17,92 @@ STRATEGY = "question_only"
 POLL_INTERVAL = 0.25  # seconds
 RESULT_LIMIT = 5
 
+# How long to wait before reconnecting to PostgreSQL.
+# The retry is infinite, so the worker will keep trying forever.
+DB_RETRY_INTERVAL = 5
+
 
 # ============================================================
 # Database
 # ============================================================
 
 def get_db_connection():
+    """
+    Create a new database connection.
+
+    NEW:
+    This function is now used whenever the current connection
+    becomes invalid/dead.
+    """
+
     print("Connecting to database...")
-    return psycopg2.connect(
+
+    conn = psycopg2.connect(
         os.getenv(
             "DATABASE_URL",
             "postgresql://user:password@localhost:5432/maharaj_db"
         )
     )
+
+    # Make sure PostgreSQL connections are in a clean state.
+    conn.autocommit = False
+
+    print("Connected to database.")
+
+    return conn
+
+
+def reconnect_database(conn):
+    """
+    Close the existing connection and reconnect forever.
+
+    This is intentionally an infinite retry loop.
+
+    If PostgreSQL is temporarily unavailable, the worker will
+    keep retrying every DB_RETRY_INTERVAL seconds.
+    """
+
+    while True:
+
+        # ----------------------------------------------------
+        # Close old/dead connection
+        # ----------------------------------------------------
+
+        try:
+            if conn is not None:
+                conn.close()
+        except Exception:
+            pass
+
+        # ----------------------------------------------------
+        # Try to create a new connection
+        # ----------------------------------------------------
+
+        try:
+            print(
+                f"Database connection lost. "
+                f"Retrying in {DB_RETRY_INTERVAL} seconds..."
+            )
+
+            time.sleep(DB_RETRY_INTERVAL)
+
+            new_conn = get_db_connection()
+
+            print("Database reconnected successfully.")
+
+            return new_conn
+
+        except Exception as error:
+
+            print(
+                f"Database reconnect failed: {error}"
+            )
+
+            print(
+                f"Retrying again in {DB_RETRY_INTERVAL} seconds..."
+            )
+
+            time.sleep(DB_RETRY_INTERVAL)
 
 
 # ============================================================
@@ -55,6 +128,9 @@ def get_next_queue_item(conn):
 
     FOR UPDATE SKIP LOCKED allows multiple workers
     to run safely at the same time.
+
+    If a database connection error occurs, the exception is
+    allowed to bubble up to main(), which will reconnect.
     """
 
     cur = conn.cursor()
@@ -95,11 +171,29 @@ def get_next_queue_item(conn):
         return queue_id, query
 
     except Exception:
-        conn.rollback()
+
+        # Do NOT blindly call conn.rollback().
+        #
+        # If PostgreSQL has already killed the connection,
+        # rollback() itself raises:
+        #
+        # psycopg2.InterfaceError:
+        # connection already closed
+        #
+        # Instead, try rollback safely.
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+
         raise
 
     finally:
-        cur.close()
+
+        try:
+            cur.close()
+        except Exception:
+            pass
 
 
 # ============================================================
@@ -110,13 +204,19 @@ def process_query(conn, model, queue_id, query):
     cur = conn.cursor()
 
     try:
-        print(f"[{queue_id}] Processing: {query}")
+
+        print(
+            f"[{queue_id}] Processing: {query}"
+        )
 
         # ----------------------------------------------------
         # 1. Generate embedding
         # ----------------------------------------------------
 
-        embedding = encode_query(model, query)
+        embedding = encode_query(
+            model,
+            query
+        )
 
         if len(embedding) != 768:
             raise ValueError(
@@ -236,29 +336,41 @@ def process_query(conn, model, queue_id, query):
             f"Stored {len(results)} results."
         )
 
+        return True
+
     except Exception as error:
-        conn.rollback()
+
+        # Rollback safely.
+        #
+        # If the connection is dead, rollback() may itself fail.
+        try:
+            conn.rollback()
+        except Exception:
+            pass
 
         print(
             f"[{queue_id}] Failed: {error}"
         )
 
-        # Mark the queue item as failed
-        cur.execute(
-            """
-            UPDATE query_queue
-            SET
-                status = 'failed',
-                updated_at = NOW()
-            WHERE id = %s;
-            """,
-            (queue_id,)
-        )
+        # ----------------------------------------------------
+        # IMPORTANT:
+        #
+        # Do NOT immediately mark the item as failed here.
+        #
+        # The exception could be a temporary database
+        # connection failure.
+        #
+        # main() will reconnect and retry the same queue item.
+        # ----------------------------------------------------
 
-        conn.commit()
+        raise
 
     finally:
-        cur.close()
+
+        try:
+            cur.close()
+        except Exception:
+            pass
 
 
 # ============================================================
@@ -292,14 +404,75 @@ def main():
 
     print("Starting query worker...")
 
-    conn = get_db_connection()
+    # ========================================================
+    # Initial database connection.
+    # ========================================================
 
-    print("Connected to database. Listening for queries...")
+    conn = None
+
+    while conn is None:
+
+        try:
+
+            conn = get_db_connection()
+
+        except Exception as error:
+
+            print(
+                f"Initial database connection failed: {error}"
+            )
+
+            print(
+                f"Retrying in {DB_RETRY_INTERVAL} seconds..."
+            )
+
+            time.sleep(DB_RETRY_INTERVAL)
+
+    print(
+        "Connected to database. "
+        "Listening for queries..."
+    )
+
+    # ========================================================
+    # Main worker loop
+    # ========================================================
 
     try:
+
         while True:
 
-            queue_item = get_next_queue_item(conn)
+            # =================================================
+            # Get queue item
+            # =================================================
+
+            try:
+
+                queue_item = get_next_queue_item(conn)
+
+            except (
+                psycopg2.OperationalError,
+                psycopg2.InterfaceError
+            ) as error:
+
+                # PostgreSQL connection died.
+                #
+                # Reconnect forever.
+                #
+                print(
+                    f"\nDatabase connection error: {error}"
+                )
+
+                conn = reconnect_database(conn)
+
+                # Continue loop.
+                #
+                # The queue item was not successfully claimed,
+                # so nothing is lost.
+                continue
+
+            # =================================================
+            # No pending queries
+            # =================================================
 
             if queue_item is None:
                 time.sleep(POLL_INTERVAL)
@@ -307,18 +480,174 @@ def main():
 
             queue_id, query = queue_item
 
-            process_query(
-                conn,
-                model,
-                queue_id,
-                query
-            )
+            # =================================================
+            # Process query
+            # =================================================
+
+            try:
+
+                process_query(
+                    conn,
+                    model,
+                    queue_id,
+                    query
+                )
+
+            except (
+                psycopg2.OperationalError,
+                psycopg2.InterfaceError
+            ) as error:
+
+                # Database died while processing the query.
+                #
+                # Reconnect and retry the SAME queue item.
+                #
+                print(
+                    f"\nDatabase connection error "
+                    f"while processing [{queue_id}]:"
+                )
+
+                print(error)
+
+                conn = reconnect_database(conn)
+
+                # ------------------------------------------------
+                # IMPORTANT:
+                #
+                # The queue item was already changed to
+                # 'processing'.
+                #
+                # We need to put it back to 'pending' after
+                # reconnecting so it can be processed again.
+                # ------------------------------------------------
+
+                try:
+
+                    cur = conn.cursor()
+
+                    cur.execute(
+                        """
+                        UPDATE query_queue
+                        SET
+                            status = 'pending',
+                            updated_at = NOW()
+                        WHERE id = %s
+                          AND status = 'processing';
+                        """,
+                        (queue_id,)
+                    )
+
+                    conn.commit()
+
+                    cur.close()
+
+                    print(
+                        f"[{queue_id}] Returned to pending "
+                        f"after database reconnect."
+                    )
+
+                except Exception as reset_error:
+
+                    print(
+                        f"Could not reset queue item "
+                        f"[{queue_id}]: {reset_error}"
+                    )
+
+                    # Reconnect again if necessary.
+                    conn = reconnect_database(conn)
+
+                continue
+
+            except Exception as error:
+
+                # =================================================
+                # Non-database error
+                # =================================================
+                #
+                # Examples:
+                # - invalid data
+                # - vector dimension issue
+                # - SQL error that isn't a connection failure
+                #
+                # Mark these as failed.
+                # =================================================
+
+                print(
+                    f"[{queue_id}] Non-database error: {error}"
+                )
+
+                try:
+
+                    cur = conn.cursor()
+
+                    cur.execute(
+                        """
+                        UPDATE query_queue
+                        SET
+                            status = 'failed',
+                            updated_at = NOW()
+                        WHERE id = %s;
+                        """,
+                        (queue_id,)
+                    )
+
+                    conn.commit()
+
+                    cur.close()
+
+                except (
+                    psycopg2.OperationalError,
+                    psycopg2.InterfaceError
+                ):
+
+                    # Even while marking failed, the database
+                    # connection may die.
+                    #
+                    # Reconnect and put the item back to pending
+                    # instead of losing it.
+
+                    conn = reconnect_database(conn)
+
+                    try:
+
+                        cur = conn.cursor()
+
+                        cur.execute(
+                            """
+                            UPDATE query_queue
+                            SET
+                                status = 'pending',
+                                updated_at = NOW()
+                            WHERE id = %s;
+                            """,
+                            (queue_id,)
+                        )
+
+                        conn.commit()
+
+                        cur.close()
+
+                    except Exception:
+
+                        try:
+                            conn.rollback()
+                        except Exception:
+                            pass
+
+                continue
 
     except KeyboardInterrupt:
+
         print("\nWorker stopped.")
 
     finally:
-        conn.close()
+
+        # Close connection safely.
+        try:
+            if conn is not None:
+                conn.close()
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":
